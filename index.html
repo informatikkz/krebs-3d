@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Митохондрияға саяхат · Кребс циклі және 38 АТФ (3D)</title>
+<title>Кребс шеңбері: тоғызқұмалақ тақтасындағы 3D модель · 38 АТФ</title>
 <meta name="description" content="Жасушалық тыныс алудың интерактивті 3D саяхаты: глюкоза → гликолиз → ацетил-КоА → Кребс циклі (2 айналым) → электрондық-тасымалдау тізбегі → 38 АТФ. Биология сабағына арналған.">
 <meta name="theme-color" content="#FBF6F0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF7A59'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='13' fill='none' stroke='white' stroke-width='5'/%3E%3Cpath d='M16 32c4-7 8 7 12 0s8 7 12 0 6 5 8 0' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -44,6 +44,8 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-rad
 .lb.st.on .no{display:none}
 .lb.st.on .nm{display:block;text-align:center}
 .lb.st.on small{color:rgba(255,255,255,.9)}
+.lb.kz{text-align:center;font-weight:800;color:#7A3E16;background:rgba(255,247,232,.92);border-color:rgba(122,62,22,.18)}
+.lb.st{opacity:.92}
 .lb.grp{background:var(--gold);color:#3b2a00;border:0;font-weight:800;font-size:12px}
 .lb.zone{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);background:rgba(255,255,255,.65)}
 .pop{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;color:#fff;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(20,33,58,.6)}
@@ -88,7 +90,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-rad
 /* молекула + сақина картасы */
 .molbox{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--stroke);margin-bottom:16px}
 .molbox[hidden]{display:none}
-.ringmap{width:64px;height:64px;flex:none}
+.ringmap{width:78px;height:50px;flex:none}
 .molbox .mt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .molbox .mn{font-weight:700;font-size:14.5px;line-height:1.3;margin:2px 0 7px}
 .atoms{display:flex;flex-wrap:wrap;gap:8px}
@@ -246,7 +248,8 @@ details.ba[open] summary h4::after{content:'－'}
   .lb.minor{display:none!important}
   .lb{font-size:10px;padding:2px 7px}.lb small{font-size:9px}
   .lb.st{width:22px;height:22px;font-size:11px}
-  .lb.st.on{padding:4px 9px;font-size:11px;max-width:170px;white-space:normal}
+  .lb.st.on{padding:3px 8px;font-size:10.5px;max-width:140px;white-space:normal}
+  .lb.st.on small{display:none}
   .pop{font-size:11.5px;padding:4px 9px}
   .tkeys{display:block}.dkeys{display:none}
   .ovc{padding:26px 20px 22px;border-radius:26px}
@@ -266,7 +269,7 @@ details.ba[open] summary h4::after{content:'－'}
 </style>
 </head>
 <body>
-<div id="scene"><canvas id="cv" tabindex="-1" aria-label="Митохондрияның 3D моделі: цитоплазмадағы гликолиз, 8 бекеттен тұратын Кребс сақинасы, электрондық-тасымалдау тізбегі және АТФ батареясы"></canvas></div>
+<div id="scene"><canvas id="cv" tabindex="-1" aria-label="Тоғызқұмалақ тақтасы түріндегі 3D модель: Кребске дайындықтың 3 табақшасы, 8 отау, 2 қазан, электрондық-тасымалдау тізбегі және АТФ қоймасы"></canvas></div>
 <div id="labels"></div>
 <div class="mstep" id="mstep" aria-hidden="true"></div>
 <div class="mhud" aria-hidden="true"><span><i style="--oc:#94A3B8"></i><b id="mCO2">0</b></span><span><i style="--oc:#3B82F6"></i><b id="mNADH">0</b></span><span><i style="--oc:#A855F7"></i><b id="mFADH">0</b></span><span><i style="--oc:#F5B82E"></i><b id="mATP">0</b></span><span class="tot"><i style="--oc:#F5B82E"></i><b id="mAll">0</b>/38</span></div>
@@ -274,7 +277,7 @@ details.ba[open] summary h4::after{content:'－'}
 <header class="top">
   <div class="brand">
     <i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M5 12c1.5-3 3 3 4.5 0s3 3 4.5 0 3 3 4.5 0"/></svg></i>
-    <div><b class="f-head">Митохондрияға саяхат</b><span>Кребс циклі · 38 АТФ</span></div>
+    <div><b class="f-head">Кребс шеңбері</b><span>тоғызқұмалақ тақтасында · 38 АТФ</span></div>
   </div>
   <nav class="phases" aria-label="Кезеңдер"><div class="seg" id="seg">
     <button type="button" data-jump="0" style="--pc:var(--ph0)"><i>1</i>Гликолиз және дайындық<span class="pg"><em></em></span></button>
@@ -296,7 +299,7 @@ details.ba[open] summary h4::after{content:'－'}
       <div class="kick"><span class="stepno" id="stepNo">00<small>/24</small></span><span class="tag" id="round">Бастау</span></div>
       <h2 id="title"></h2>
       <div class="molbox" id="mol">
-        <svg class="ringmap" id="ringmap" viewBox="0 0 64 64" aria-hidden="true"></svg>
+        <svg class="ringmap" id="ringmap" viewBox="0 0 78 50" aria-hidden="true"></svg>
         <div><div class="mt" id="molK">Молекула</div><div class="mn" id="molT"></div><div class="atoms" id="molD"></div></div>
       </div>
       <p class="w" id="what"></p>
@@ -322,7 +325,7 @@ details.ba[open] summary h4::after{content:'－'}
     </div>
   </div>
   <div class="card">
-    <h4>АТФ батареясы <span id="nAllTxt">0 / 38</span></h4>
+    <h4>АТФ қоймасы <span id="nAllTxt">0 / 38</span></h4>
     <div class="atpwrap">
       <svg viewBox="0 0 120 120" id="atpRing" role="img" aria-label="Барлық АТФ"></svg>
       <div class="src">
@@ -373,9 +376,9 @@ details.ba[open] summary h4::after{content:'－'}
   <div class="ovc">
     <span class="eyebrow">Биология · интерактивті 3D</span>
     <h1>Бір глюкозадан<br><em>38 АТФ</em> қалай шығады?</h1>
-    <p>Митохондрияның ішіне кіріп, көміртек атомдарын қадамма-қадам бақылаймыз: гликолиз, Кребс циклінің екі айналымы және электрондық-тасымалдау тізбегі.</p>
+    <p>Тоғызқұмалақ тақтасында көміртек құмалақтарын отаудан отауға жүргіземіз: глюкоза табақшада бөлінеді, Кребс циклі 8 отау бойымен екі рет айналады, өнімдер қазанға түседі, соңында тізбекте 38 АТФ-ті санаймыз.</p>
     <div class="chips">
-      <span><i style="--c:#E9E2D6;border:1px solid #CDBFAE"></i>Көміртек</span>
+      <span><i style="--c:#FFFDF8;border:1px solid #CDBFAE"></i>Ақ құмалақ = көміртек</span>
       <span><i style="--c:var(--nadh)"></i>НАД·Н₂</span>
       <span><i style="--c:var(--fadh)"></i>ФАД·Н₂</span>
       <span><i style="--c:var(--gold)"></i>АТФ</span>
@@ -432,16 +435,16 @@ const STEPS = {
   8:{t:'Үзіледі тағы Н⁺',w:'Тағы 2 сутек атомы үзіледі, НАД⁺ оларды алып, НАД·Н+Н⁺ болады. Бұл төртінші сутек жұбы. Қымыздықсірке қышқылы (4 атом көміртек) қайта түзіліп, ацетил-КоА-ның жаңа молекуласын күтеді.',q:'Неге бұл процесс «цикл» деп аталады?',a:'Тізбек соңында қымыздықсірке қышқылы қайта түзіліп, ацетил-КоА-ның жаңа молекуласымен реакцияға түсуге қабілетті болады. Сондықтан цикл қайталанады.'}
 };
 const PREP = [
-  {t:'Глюкоза',w:'Тамақтан келген глюкоза C₆H₁₂O₆ — 6 атом көміртек (цитоплазмадағы ортаңғы алаңда 6 ақ құмалақ). Митохондрия ішіндегі сақинаның «Бастау» бекетінде қымыздықсірке қышқылы (4 атом көміртек) Кребс циклін күтіп тұр.',q:'Глюкозада неше атом көміртек бар?',a:'6 атом көміртек: C₆H₁₂O₆.'},
-  {t:'Гликолиз: 2 пирожүзім қышқылы',w:'Цитоплазмада глюкоза екіге бөлінеді: екі пирожүзім қышқылы (ПЖҚ), әрқайсысы 3 атом көміртек (С-С-С). Бұған оттек керек емес. АТФ есебі: 2 АТФ жұмсалады, 4 АТФ түзіледі, таза пайда 4 − 2 = 2 АТФ (АТФ батареясына түсті). Сонымен қатар 2 НАД·Н₂ түзіледі.',q:'Гликолизде 4 АТФ түзілсе, неге таза пайда 2 АТФ?',a:'Глюкозаны ыдыратуды бастау үшін алдымен 2 АТФ жұмсалады: 4 − 2 = 2 АТФ.'},
+  {t:'Глюкоза',w:'Тамақтан келген глюкоза C₆H₁₂O₆ — 6 атом көміртек (сол жақтағы ортаңғы табақшада 6 ақ құмалақ). Шеңбердегі «Бастау» отауында қымыздықсірке қышқылы (4 атом көміртек) Кребс циклін күтіп тұр.',q:'Глюкозада неше атом көміртек бар?',a:'6 атом көміртек: C₆H₁₂O₆.'},
+  {t:'Гликолиз: 2 пирожүзім қышқылы',w:'Цитоплазмада глюкоза екіге бөлінеді: екі пирожүзім қышқылы (ПЖҚ), әрқайсысы 3 атом көміртек (С-С-С). Бұған оттек керек емес. АТФ есебі: 2 АТФ жұмсалады, 4 АТФ түзіледі, таза пайда 4 − 2 = 2 АТФ (алдыңғы жақтағы АТФ қоймасына түсті). Сонымен қатар 2 НАД·Н₂ түзіледі (артқы науада).',q:'Гликолизде 4 АТФ түзілсе, неге таза пайда 2 АТФ?',a:'Глюкозаны ыдыратуды бастау үшін алдымен 2 АТФ жұмсалады: 4 − 2 = 2 АТФ.'},
   {t:'Кребске дайындық: ПЖҚ → ацетил-КоА',w:'Оттек бар болса, ПЖҚ митохондрияға өтеді. Әр ПЖҚ-дан 1 атом көміртек CO₂ болып бөлінеді, НАД⁺ сутекті алып, НАД·Н₂ болады. Қалған С-С — ацетил-КоА (белсендірілген сірке қышқылы). Барлығы: 2 CO₂, 2 НАД·Н₂, 2 ацетил-КоА.',q:'3 көміртекті ПЖҚ-дан неге 2 көміртекті ацетил-КоА қалды?',a:'Бір атом көміртек CO₂ болып бөлініп шықты.'}
 ];
 const ESTEPS = [
-  {t:'Тізбек: гликолиздің 2 НАД·Н₂-і → 6 АТФ',w:'Сутекті тасымалдаушылар митохондрияның ішкі мембранасындағы электрондық-тасымалдау тізбегіне келеді. Ереже: 1 НАД·Н₂ → 3 АТФ. Гликолизден келген 2 НАД·Н₂: 2 × 3 = 6 АТФ.',q:'1 НАД·Н₂ 3 АТФ берсе, 2 НАД·Н₂ неше АТФ береді?',a:'2 × 3 = 6 АТФ. Батареяда: 2 + 6 = 8 АТФ.'},
-  {t:'Тізбек: дайындықтың 2 НАД·Н₂-і → 6 АТФ',w:'ПЖҚ ацетил-КоА-ға айналғанда түзілген 2 НАД·Н₂ мембрана қақпасынан тізбекке өтеді: 2 × 3 = 6 АТФ.',q:'Батареяда қазір неше АТФ бар?',a:'2 (гликолиз) + 6 + 6 = 14 АТФ.'},
+  {t:'Тізбек: гликолиздің 2 НАД·Н₂-і → 6 АТФ',w:'Сутекті тасымалдаушылар митохондрияның ішкі мембранасындағы электрондық-тасымалдау тізбегіне келеді (алдыңғы жақтағы ұзын тақта). Ереже: 1 НАД·Н₂ → 3 АТФ. Гликолизден келген 2 НАД·Н₂: 2 × 3 = 6 АТФ.',q:'1 НАД·Н₂ 3 АТФ берсе, 2 НАД·Н₂ неше АТФ береді?',a:'2 × 3 = 6 АТФ. Қоймада: 2 + 6 = 8 АТФ.'},
+  {t:'Тізбек: дайындықтың 2 НАД·Н₂-і → 6 АТФ',w:'ПЖҚ ацетил-КоА-ға айналғанда түзілген 2 НАД·Н₂ науадан тізбекке өтеді: 2 × 3 = 6 АТФ.',q:'Қоймада қазір неше АТФ бар?',a:'2 (гликолиз) + 6 + 6 = 14 АТФ.'},
   {t:'Тізбек: Кребс циклінің 6 НАД·Н₂-і → 18 АТФ',w:'Энергия қазанындағы 6 НАД·Н₂ тізбекке өтеді: 6 × 3 = 18 АТФ. Бұл — ең көп АТФ беретін бөлік.',q:'Неге Кребс циклі жасушалық тыныс алудың «орталық буыны» деп аталады?',a:'Ең көп АТФ (18) Кребс циклінде түзілген НАД·Н₂-ден алынады.'},
   {t:'Тізбек: 2 ФАД·Н₂ → 4 АТФ',w:'ФАД·Н₂ тізбекке ортасынан кіреді, сондықтан азырақ береді. Ереже: 1 ФАД·Н₂ → 2 АТФ. 2 × 2 = 4 АТФ. Тізбекте 12 жұп сутек жиналды (10 НАД·Н₂ + 2 ФАД·Н₂). Тізбектің соңында сутек оттекпен қосылып, су түзеді: 12H₂ + 6O₂ → 12H₂O + 34 АТФ.',q:'Электрондық-тасымалдау тізбегі барлығы неше АТФ берді?',a:'6 + 6 + 18 + 4 = 34 АТФ.'},
-  {t:'Жалпы есеп: 38 АТФ',w:'Кребс циклінің 2 АТФ-і де энергия қазанынан батареяға түсті. Енді батареядағы құмалақтарды санаймыз: гликолиз 2 + Кребс циклі 2 + электрондық-тасымалдау тізбегі 34 = 38 АТФ. Бір глюкоза молекуласынан 38 АТФ түзіледі.',q:'Оттек болмаса, бір глюкозадан неше АТФ алынар еді? Неге?',a:'Тек 2 АТФ (гликолиз). Оттек болмаса, Кребс циклі мен электрондық-тасымалдау тізбегі жүрмейді: 38-дің орнына 2 АТФ, яғни 19 есе аз.'}
+  {t:'Жалпы есеп: 38 АТФ',w:'Кребс циклінің 2 АТФ-і де энергия қазанынан қоймаға түсті. Енді қоймадағы құмалақтарды санаймыз: гликолиз 2 + Кребс циклі 2 + электрондық-тасымалдау тізбегі 34 = 38 АТФ. Бір глюкоза молекуласынан 38 АТФ түзіледі.',q:'Оттек болмаса, бір глюкозадан неше АТФ алынар еді? Неге?',a:'Тек 2 АТФ (гликолиз). Оттек болмаса, Кребс циклі мен электрондық-тасымалдау тізбегі жүрмейді: 38-дің орнына 2 АТФ, яғни 19 есе аз.'}
 ];
 const K0 = PREP.length, KEND = K0 + 16, TOTAL = KEND + ESTEPS.length;
 const GROUPS = [2,2,6,6,18,4];
@@ -536,14 +539,14 @@ if(!three){ $('err').style.display='grid'; }
 let fly=null,autoCam=true,userMoved=false,flyTo=()=>{},syn,dots,narrow=()=>innerWidth<=980;
 let scene,camera,controls,meshes={},posFor,stations=[],stLabels=[],labelEls=[],ghosts=[],pops=[],waves=[],flow=[],confetti=[];
 const V=(x,y,z)=>new (window.THREE?THREE.Vector3:Object)(x,y,z);
-// Кеңістіктегі орындар
-const RING_C=V(-2.6,0,0), RING_R=3.1;
-const ST_POS=[...Array(8)].map((_,i)=>{ const a=i*Math.PI/4; return V(RING_C.x+Math.sin(a)*RING_R,0,RING_C.z-Math.cos(a)*RING_R); });
-const GLY={glu:V(-12.4,0,0),pa:V(-12.4,0,-2.3),pb:V(-12.4,0,2.3),gtray:V(-14.6,0,0)};
-const GATE=V(-8.25,0,0);
-const KAZ={co2:V(-2.6,0,-0.95),energy:V(-2.6,0,0.95)};
-const ETC_X=i=>2.1+i*0.56, ETC_Z=-1.0;
-const ST_C=V(1.6,-1.6,6.6), CW=0.4, GAP=0.34, ST_X0=ST_C.x-(18*CW+5*GAP)/2;
+// Кеңістіктегі орындар (тоғызқұмалақ тақтасы)
+const TOP=.3, SY=TOP+.14;
+const ST_POS=[[-3.6,-1.65],[-1.2,-1.65],[1.2,-1.65],[3.6,-1.65],[3.6,1.65],[1.2,1.65],[-1.2,1.65],[-3.6,1.65]].map(([x,z])=>V(x,TOP,z));
+const GLY={glu:V(-6.65,0,0),pa:V(-6.65,0,-1.75),pb:V(-6.65,0,1.75),gtray:V(-6.65,0,-3.3)};
+const GATE=V(-6.65,0,3.3);
+const KAZ={co2:V(-2.05,TOP,0),energy:V(2.05,TOP,0)};
+const ETC_X=i=>-4.4+i*0.8, ETC_Z=3.85;
+const ST_C=V(0,.02,4.95), CW=0.42, GAP=0.36, ST_X0=ST_C.x-(18*CW+5*GAP)/2;
 function storeXY(slot){
   let g=0,base=0; while(slot>=base+GROUPS[g]){ base+=GROUPS[g]; g++; }
   const j=slot-base, cols=GROUPS[g]/2; let x=ST_X0;
@@ -571,141 +574,114 @@ const fill=new THREE.DirectionalLight(0xBFE9FF,0.35); fill.position.set(10,6,-10
 
 const M=(c,o)=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,metalness:0,clearcoat:.7,clearcoatRoughness:.22},o||{}));
 const ground=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.ShadowMaterial({opacity:.13}));
-ground.rotation.x=-Math.PI/2; ground.position.y=-3.1; ground.receiveShadow=true; scene.add(ground);
+ground.rotation.x=-Math.PI/2; ground.position.y=-.56; ground.receiveShadow=true; scene.add(ground);
 
-// --- Митохондрия қабығы (капсула, жалпақ)
-function capsule(len,r,seg){ const pts=[]; const h=len/2-r;
-  for(let i=0;i<=seg;i++){ const a=-Math.PI/2+i/seg*Math.PI/2; pts.push(new THREE.Vector2(Math.cos(a)*r,-h+Math.sin(a)*r)); }
-  for(let i=0;i<=seg;i++){ const a=i/seg*Math.PI/2; pts.push(new THREE.Vector2(Math.cos(a)*r,h+Math.sin(a)*r)); }
-  const g=new THREE.LatheGeometry(pts,72); g.rotateZ(Math.PI/2); return g; }
-const mito=new THREE.Group(); mito.position.set(0.6,0,0.2); scene.add(mito);
-const outer=new THREE.Mesh(capsule(19.5,5.6,20),new THREE.MeshPhysicalMaterial({color:0xFF9E80,roughness:.3,clearcoat:1,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));
-outer.scale.set(1,.5,1); mito.add(outer);
-const outerRim=new THREE.Mesh(capsule(19.7,5.7,20),new THREE.MeshBasicMaterial({color:0xFF7A59,transparent:true,opacity:.10,side:THREE.BackSide,depthWrite:false}));
-outerRim.scale.set(1,.5,1); mito.add(outerRim);
-const floor=new THREE.Mesh(capsule(18.6,5.1,20),M(0xFFE6DC,{roughness:.6,clearcoat:.3}));
-floor.scale.set(1,.06,1); floor.position.y=-0.42; floor.receiveShadow=true; mito.add(floor);
-// Кристалар (ішкі мембрана қатпарлары) — тізбек аймағында
-const cristaMat=M(0xFFB59E,{transparent:true,opacity:.55,roughness:.5});
-for(let i=0;i<4;i++){ const w=new THREE.Mesh(new THREE.TorusGeometry(.8,.12,12,40,Math.PI),cristaMat);
-  w.position.set(2.4+i*1.9,-0.35,-3.5); w.scale.set(1,.9,1); mito.add(w); }
-
-// --- Цитоплазма: гликолиз алаңдары
-const padMat=M(0xFFFFFF,{roughness:.35}); const padTop=M(0xFFE3D6,{roughness:.7,clearcoat:0});
-function pad(p,r,col){ const g=new THREE.Group(); g.position.copy(p);
-  const b=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.9,.22,6),padMat); b.castShadow=b.receiveShadow=true; g.add(b);
-  const t=new THREE.Mesh(new THREE.CylinderGeometry(r*.84,r*.84,.02,6),col?M(col,{roughness:.7,clearcoat:0}):padTop); t.position.y=.115; t.receiveShadow=true; g.add(t);
-  scene.add(g); return g; }
-pad(GLY.glu,1.0); pad(GLY.pa,.85); pad(GLY.pb,.85); pad(GLY.gtray,.75,0xDCE8FF);
-// Мембрана қақпасы (ПЖҚ → ацетил-КоА)
-const gate=new THREE.Mesh(new THREE.TorusGeometry(1.0,.12,16,48),M(0xFF7A59,{roughness:.3}));
-gate.position.copy(GATE).add(V(-0.35,0.2,0)); gate.rotation.y=Math.PI/2; gate.castShadow=true; scene.add(gate);
-const gateBase=new THREE.Mesh(new THREE.BoxGeometry(.55,.12,1.8),padMat); gateBase.position.copy(GATE).add(V(0,-.05,0)); gateBase.receiveShadow=true; scene.add(gateBase);
-
-// --- Кребс сақинасы: 8 бекет
-const ringTrack=new THREE.Mesh(new THREE.TorusGeometry(RING_R,.07,10,160),M(0xFFFFFF,{roughness:.3}));
-ringTrack.rotation.x=Math.PI/2; ringTrack.position.copy(RING_C).add(V(0,-.05,0)); scene.add(ringTrack);
-const ringDisc=new THREE.Mesh(new THREE.CircleGeometry(RING_R-0.9,64),M(0xFFF6F1,{roughness:.8,clearcoat:0,transparent:true,opacity:.9}));
-ringDisc.rotation.x=-Math.PI/2; ringDisc.position.copy(RING_C).add(V(0,-.12,0)); ringDisc.receiveShadow=true; scene.add(ringDisc);
+// --- Ағаш тақта: ою-өрнекті текстура
+function woodTex(){
+  const W=2048,H=1144,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#E9BF86'); gr.addColorStop(.5,'#E2B275'); gr.addColorStop(1,'#D9A466'); g.fillStyle=gr; g.fillRect(0,0,W,H);
+  // ағаш талшықтары
+  for(let i=0;i<260;i++){ const y0=Math.random()*H, a=4+Math.random()*14, f=.002+Math.random()*.004, ph=Math.random()*6;
+    g.strokeStyle='rgba('+(120+Math.random()*40|0)+','+(70+Math.random()*30|0)+',30,'+(.05+Math.random()*.08)+')'; g.lineWidth=1+Math.random()*2.5; g.beginPath();
+    for(let x=0;x<=W;x+=16){ const y=y0+Math.sin(x*f+ph)*a+Math.sin(x*f*3.1+ph)*a*.3; x?g.lineTo(x,y):g.moveTo(x,y); } g.stroke(); }
+  // жиектегі қошқар мүйіз өрнегі
+  const ink='rgba(122,62,22,.55)', gold='rgba(255,236,190,.55)';
+  function horn(x,y,s,flip){ g.save(); g.translate(x,y); g.scale(flip?-s:s,s); g.beginPath();
+    g.moveTo(0,10); g.bezierCurveTo(0,-10,22,-14,26,0); g.bezierCurveTo(29,10,16,14,13,6); g.bezierCurveTo(11,1,17,-2,19,3);
+    g.moveTo(0,10); g.bezierCurveTo(0,-10,-22,-14,-26,0); g.bezierCurveTo(-29,10,-16,14,-13,6); g.bezierCurveTo(-11,1,-17,-2,-19,3);
+    g.moveTo(0,10); g.lineTo(0,22); g.restore(); }
+  function band(y,flip){ g.strokeStyle=ink; g.lineWidth=5; for(let x=110;x<W-80;x+=120){ horn(x,y,1.5,false); g.stroke(); } g.strokeStyle=gold; g.lineWidth=2; for(let x=110;x<W-80;x+=120){ horn(x,y+2,1.5,false); g.stroke(); } }
+  g.save(); band(46); g.restore(); g.save(); g.translate(W,H); g.rotate(Math.PI); band(46); g.restore();
+  g.strokeStyle='rgba(122,62,22,.35)'; g.lineWidth=6; g.strokeRect(22,22,W-44,H-44); g.strokeStyle='rgba(122,62,22,.25)'; g.lineWidth=3; g.strokeRect(100,100,W-200,H-200);
+  // орталық ромб өрнектері (қазандар арасы)
+  g.fillStyle='rgba(122,62,22,.28)'; [[W/2,H/2]].forEach(([x,y])=>{ g.beginPath(); g.moveTo(x,y-34); g.lineTo(x+26,y); g.lineTo(x,y+34); g.lineTo(x-26,y); g.closePath(); g.fill(); });
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t; }
+function slab(w,d,h,r,b){ const s=new THREE.Shape(), x=-w/2, y=-d/2;
+  s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+d-r); s.quadraticCurveTo(x+w,y+d,x+w-r,y+d); s.lineTo(x+r,y+d); s.quadraticCurveTo(x,y+d,x,y+d-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.01,h-2*b),bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:16}); g.rotateX(-Math.PI/2);
+  g.computeBoundingBox(); const bb=g.boundingBox; g.translate(0,-(bb.min.y+bb.max.y)/2,0); return g; }
+const BW=10.4, BD=5.8;
+const tex=woodTex(); tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping; tex.repeat.set(1/(BW+.12),1/(BD+.12)); tex.offset.set(.5,.5);
+const woodTop=new THREE.MeshPhysicalMaterial({map:tex,roughness:.5,clearcoat:.55,clearcoatRoughness:.3});
+const woodSide=M(0x7A4420,{roughness:.55,clearcoat:.4});
+const board=new THREE.Mesh(slab(BW,BD,.6,.45,.06),[woodTop,woodSide]); board.castShadow=board.receiveShadow=true; scene.add(board);
+const legMat=M(0x5C3216,{roughness:.6,clearcoat:.2});
+const plinth=new THREE.Mesh(slab(BW-.6,BD-.6,.24,.4,.04),legMat); plinth.position.y=-.42; plinth.receiveShadow=true; scene.add(plinth);
+const wellMat=M(0x4A2410,{roughness:.85,clearcoat:.15});
+const rimMat=()=>M(0xC8913A,{roughness:.28,metalness:.25,clearcoat:1,emissive:new THREE.Color(0x14B8A6),emissiveIntensity:0});
+// Отаулар (сопақ ұяшықтар)
 ST_POS.forEach((p,i)=>{
-  const g=new THREE.Group(); g.position.copy(p); scene.add(g);
-  const base=new THREE.Mesh(new THREE.CylinderGeometry(.78,.7,.26,48),M(0xFFFFFF,{roughness:.3})); base.position.y=-.14; base.castShadow=base.receiveShadow=true; g.add(base);
-  const top=new THREE.Mesh(new THREE.CylinderGeometry(.66,.66,.02,48),M(new THREE.Color(ST_COL[i]).lerp(new THREE.Color(0xffffff),.45),{roughness:.8,clearcoat:0})); top.position.y=.0; top.receiveShadow=true; g.add(top);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.74,.06,14,64),M(new THREE.Color(ST_COL[i]),{roughness:.25,emissive:new THREE.Color(ST_COL[i]),emissiveIntensity:0}));
-  ring.rotation.x=Math.PI/2; ring.position.y=.02; g.add(ring);
-  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,2.2,40,1,true),new THREE.MeshBasicMaterial({color:new THREE.Color(ST_COL[i]),transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
-  beam.position.y=1.1; g.add(beam);
-  stations.push({g,ring,beam,base});
+  const g=new THREE.Group(); g.position.set(p.x,0,p.z); g.scale.set(1,1,1.18); scene.add(g);
+  const hole=new THREE.Mesh(new THREE.CylinderGeometry(.68,.58,.06,48),wellMat); hole.position.y=TOP+.005; hole.receiveShadow=true; g.add(hole);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.7,.055,14,64),rimMat()); rim.rotation.x=Math.PI/2; rim.position.y=TOP+.03; g.add(rim);
+  const halo=new THREE.Mesh(new THREE.RingGeometry(.78,1.0,64),new THREE.MeshBasicMaterial({color:0x14B8A6,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})); halo.rotation.x=-Math.PI/2; halo.position.y=TOP+.012; g.add(halo);
+  stations.push({g,ring:rim,beam:halo});
 });
-// Ағын бөлшектері: цикл бағытын көрсетеді
-const flowGeo=new THREE.SphereGeometry(.05,10,8), flowMat=new THREE.MeshBasicMaterial({color:0xFF9F43,transparent:true,opacity:.85});
-for(let i=0;i<36;i++){ const m=new THREE.Mesh(flowGeo,flowMat); scene.add(m); flow.push({m,o:i/36}); }
-// Бағыт жебелері
-const arrowMat=M(0xFF9F43,{roughness:.3});
-for(let i=0;i<8;i++){ const a=(i+.5)*Math.PI/4; const c=new THREE.Mesh(new THREE.ConeGeometry(.12,.32,18),arrowMat);
-  c.position.set(RING_C.x+Math.sin(a)*RING_R,.02,RING_C.z-Math.cos(a)*RING_R);
-  c.rotation.order='YXZ'; c.rotation.y=-a; c.rotation.x=-Math.PI/2; c.rotation.z=Math.PI; c.lookAt(RING_C.x+Math.sin(a+.3)*RING_R,.02,RING_C.z-Math.cos(a+.3)*RING_R); c.rotateX(Math.PI/2); scene.add(c); }
-// Қазандар (сақина ортасында)
-function bowl(p,col,w,d){ const g=new THREE.Group(); g.position.copy(p); scene.add(g);
-  const sh=new THREE.Shape(); const x=-w/2,y=-d/2,r=.28; sh.moveTo(x+r,y); sh.lineTo(x+w-r,y); sh.quadraticCurveTo(x+w,y,x+w,y+r); sh.lineTo(x+w,y+d-r); sh.quadraticCurveTo(x+w,y+d,x+w-r,y+d); sh.lineTo(x+r,y+d); sh.quadraticCurveTo(x,y+d,x,y+d-r); sh.lineTo(x,y+r); sh.quadraticCurveTo(x,y,x+r,y);
-  const geo=new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:3}); geo.rotateX(-Math.PI/2);
-  const m=new THREE.Mesh(geo,M(col,{roughness:.35,transparent:true,opacity:.9})); m.position.y=-.22; m.receiveShadow=true; g.add(m); return g; }
-bowl(KAZ.co2,0xE2E8F0,1.9,1.05); bowl(KAZ.energy,0xD5F5EE,1.9,1.15);
-
-// --- Электрондық-тасымалдау тізбегі (ішкі мембрана)
-const mem=new THREE.Mesh(new THREE.BoxGeometry(7.4,.5,.38),M(0xFFC2AE,{roughness:.5}));
-mem.position.set(ETC_X(5.5),-.1,ETC_Z-.55); mem.castShadow=mem.receiveShadow=true; scene.add(mem);
-const lane=new THREE.Mesh(new THREE.BoxGeometry(7.2,.08,.62),M(0xDDEBFF,{roughness:.6}));
-lane.position.set(ETC_X(5.5),-.2,ETC_Z); lane.receiveShadow=true; scene.add(lane);
-const cplx=[[ETC_X(1),0x60A5FA,1.1],[ETC_X(4.4),0x818CF8,.9],[ETC_X(7.6),0xA78BFA,1.0],[ETC_X(10.6),0x34D399,1.25]];
-cplx.forEach(([x,c,h])=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,h,28),M(c,{roughness:.3})); m.position.set(x,h/2-.1,ETC_Z-.55); m.castShadow=true; scene.add(m);
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),M(c,{roughness:.3})); cap.position.set(x,h-.1,ETC_Z-.55); cap.castShadow=true; scene.add(cap); });
-// АТФ-синтаза (саңырауқұлақ пішіні)
-syn=new THREE.Group(); syn.position.set(ETC_X(12.3),0,ETC_Z-.55); scene.add(syn);
-const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.2,16),M(0xF5B82E)); stalk.position.y=.5; syn.add(stalk);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.45,28,20),M(0xF5B82E,{roughness:.25,metalness:.2})); head.position.y=1.25; head.castShadow=true; syn.add(head);
-
-// --- АТФ батареясы (митохондрия алдында)
-const shelf=new THREE.Mesh(new THREE.BoxGeometry(18*CW+5*GAP+.6,.16,1.25),M(0xFFFFFF,{roughness:.3}));
-shelf.position.copy(ST_C).add(V(0,-.2,0)); shelf.castShadow=shelf.receiveShadow=true; scene.add(shelf);
-GROUPS.forEach((n,g)=>{ const w=n/2*CW+.08; const t=new THREE.Mesh(new THREE.BoxGeometry(w,.03,.92),M(g<1?0xFFE3D6:(g<2?0xD5F5EE:0xDDEBFF),{roughness:.7,clearcoat:0}));
-  t.position.set(groupCenter(g),ST_C.y-.1,ST_C.z); t.receiveShadow=true; scene.add(t); });
+// Қазандар
+[KAZ.co2,KAZ.energy].forEach(p=>{ const w=new THREE.Mesh(slab(3.5,1.05,.05,.45,0),wellMat); w.position.set(p.x,TOP+.008,p.z); w.receiveShadow=true; scene.add(w);
+  const f=new THREE.Mesh(slab(3.7,1.25,.05,.55,.015),M(0xC8913A,{roughness:.3,metalness:.25,clearcoat:1})); f.position.set(p.x,TOP-.004,p.z); scene.add(f); });
+// Бағыт жебелері (тақтаға ойылған)
+const arrowMat=M(0x3E1C08,{roughness:.5});
+function arrow(x,z,dir){ const m=new THREE.Mesh(new THREE.ConeGeometry(.13,.34,3),arrowMat); m.position.set(x,TOP+.05,z); m.scale.set(1,1,.35);
+  if(dir==='+x') m.rotation.z=-Math.PI/2; if(dir==='-x') m.rotation.z=Math.PI/2; if(dir==='+z'){ m.rotation.x=Math.PI/2; } if(dir==='-z'){ m.rotation.x=-Math.PI/2; }
+  scene.add(m); }
+arrow(-2.4,-1.65,'+x'); arrow(0,-1.65,'+x'); arrow(2.4,-1.65,'+x'); arrow(4.62,0,'+z'); arrow(2.4,1.65,'-x'); arrow(0,1.65,'-x'); arrow(-2.4,1.65,'-x'); arrow(-4.62,0,'-z');
+// Кребске дайындық табақшалары
+const dishMat=M(0xFFF6EC,{roughness:.3,clearcoat:1}), dishIn=M(0xE8D3BC,{roughness:.8,clearcoat:0});
+function dish(p,r){ const d=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.8,.14,48),dishMat); d.position.copy(p); d.castShadow=d.receiveShadow=true; scene.add(d);
+  const i=new THREE.Mesh(new THREE.CylinderGeometry(r*.84,r*.84,.02,48),dishIn); i.position.set(p.x,p.y+.075,p.z); i.receiveShadow=true; scene.add(i); }
+dish(GLY.glu,.7); dish(GLY.pa,.66); dish(GLY.pb,.66);
+[[GLY.gtray,1.0],[GATE,1.6]].forEach(([p,w])=>{ const t=new THREE.Mesh(slab(w,.6,.12,.2,.03),dishMat); t.position.copy(p); t.castShadow=t.receiveShadow=true; scene.add(t); });
+// Электрондық-тасымалдау тізбегі және АТФ қоймасы
+const etcBar=new THREE.Mesh(slab(10.0,.6,.22,.26,.04),M(0x5EC8D6,{roughness:.28,clearcoat:1})); etcBar.position.set(0,0,ETC_Z); etcBar.castShadow=etcBar.receiveShadow=true; scene.add(etcBar);
+const storeBox=new THREE.Mesh(slab(10.0,1.05,.14,.35,.03),M(0xFFE9B0,{roughness:.5,clearcoat:.6})); storeBox.position.set(0,-.04,ST_C.z); storeBox.receiveShadow=true; scene.add(storeBox);
 
 // --- Құмалақтар
-const MATS={carbon:M(0xFBF7F0,{roughness:.25,clearcoat:1}),nadh:M(0x3B82F6,{roughness:.2,clearcoat:1}),fadh:M(0xA855F7,{roughness:.2,clearcoat:1}),atp:M(0xF5B82E,{roughness:.16,metalness:.35,clearcoat:1})};
-const sGeo=new THREE.SphereGeometry(.185,32,20);
+const MATS={carbon:M(0xFFFDF8,{roughness:.22,clearcoat:1}),nadh:M(0x3B82F6,{roughness:.2,clearcoat:1}),fadh:M(0xA855F7,{roughness:.2,clearcoat:1}),atp:M(0xF5B82E,{roughness:.16,metalness:.35,clearcoat:1})};
+const sGeo=new THREE.SphereGeometry(.2,32,20); sGeo.scale(1,.74,1);
 stones.forEach(s=>{ const m=new THREE.Mesh(sGeo,MATS[s.type]); m.castShadow=true; scene.add(m); meshes[s.id]=m; });
-const gGeo=new THREE.SphereGeometry(.12,12,8);
+const gGeo=new THREE.SphereGeometry(.14,12,8); gGeo.scale(1,.74,1);
 for(let i=0;i<120;i++){ const g=new THREE.Mesh(gGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false})); g.visible=false; scene.add(g); ghosts.push(g); }
-// Матрикстегі қалқыған бөлшектер
-const pN=260, pPos=new Float32Array(pN*3);
-for(let i=0;i<pN;i++){ pPos[i*3]=-8+Math.random()*18; pPos[i*3+1]=-0.3+Math.random()*2.6; pPos[i*3+2]=-4.6+Math.random()*9.2; }
-const pGeo=new THREE.BufferGeometry(); pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-dots=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xFF9E80,size:.06,transparent:true,opacity:.55,depthWrite:false})); scene.add(dots);
 
-const SLOT=[[0,0],[.33,0],[-.33,0],[.16,.29],[-.16,.29],[.16,-.29],[-.16,-.29]];
-const Y0=.15;
+const SLOT=[[0,0],[.34,0],[-.34,0],[.17,.3],[-.17,.3],[.17,-.3],[-.17,-.3]];
 posFor=function(st){
   switch(st.where){
-    case 'pit':{ const p=ST_POS[st.pit], o=SLOT[st.slot%7]; return V(p.x+o[0],Y0+.02,p.z+o[1]); }
-    case 'glu':{ const o=[[-.32,-.18],[0,-.18],[.32,-.18],[-.32,.18],[0,.18],[.32,.18]][st.slot],d=GLY.glu; return V(d.x+o[0],.3,d.z+o[1]); }
-    case 'pa': case 'pb':{ const o=[[-.25,-.13],[.25,-.13],[0,.23]][st.slot%3],d=GLY[st.where]; return V(d.x+o[0],.3,d.z+o[1]); }
-    case 'gtray': return V(GLY.gtray.x,.3,GLY.gtray.z-.2+st.slot*.4);
-    case 'prep': return V(GATE.x,.2,GATE.z-.6+st.slot*.4);
-    case 'co2':{ const p=KAZ.co2; return V(p.x-.62+st.slot*.42,Y0,p.z); }
-    case 'energy':{ const p=KAZ.energy,col=st.slot%4,row=Math.floor(st.slot/4); return V(p.x-.63+col*.42,Y0,p.z-.36+row*.36); }
-    case 'etc': return V(ETC_X(st.slot),.12,ETC_Z);
+    case 'pit':{ const p=ST_POS[st.pit], o=SLOT[st.slot%7]; return V(p.x+o[0],SY,p.z+o[1]); }
+    case 'glu':{ const o=[[-.3,-.17],[0,-.17],[.3,-.17],[-.3,.17],[0,.17],[.3,.17]][st.slot],d=GLY.glu; return V(d.x+o[0],.22,d.z+o[1]); }
+    case 'pa': case 'pb':{ const o=[[-.24,-.12],[.24,-.12],[0,.22]][st.slot%3],d=GLY[st.where]; return V(d.x+o[0],.22,d.z+o[1]); }
+    case 'gtray': return V(GLY.gtray.x-.2+st.slot*.4,.2,GLY.gtray.z);
+    case 'prep': return V(GATE.x-.54+st.slot*.36,.2,GATE.z);
+    case 'co2': return V(KAZ.co2.x-1.2+st.slot*.42,SY,KAZ.co2.z);
+    case 'energy':{ const col=st.slot%7,row=Math.floor(st.slot/7); return V(KAZ.energy.x-1.3+col*.42,SY,KAZ.energy.z-.2+row*.4); }
+    case 'etc': return V(ETC_X(st.slot),.25,ETC_Z);
     case 'store':{ const q=storeXY(st.slot); return V(q.x,ST_C.y+.12,q.z); }
   }
-  const p=ST_POS[st.pit]; return V(p.x,1.0,p.z);
+  const p=ST_POS[st.pit]; return V(p.x,SY+.6,p.z);
 };
 
-// --- HTML белгілер
+// --- HTML белгілер: барлығы отаулардың СЫРТЫНДА, құмалақты жаппайды
 function addLabel(html,pos,cls){ const d=document.createElement('div'); d.className='lb'+(cls?' '+cls:''); d.innerHTML=html; labelsEl.appendChild(d); labelEls.push({el:d,pos}); return d; }
-ST_POS.forEach((p,i)=>{ const out=V(p.x-RING_C.x,0,p.z-RING_C.z).normalize().multiplyScalar(1.15);
-  const L=addLabel('<span class="no">'+(i+1)+'</span><span class="nm">'+(i===0?'Бастау · ':'')+PITS[i]+'<small></small></span>',V(p.x+out.x,.4,p.z+out.z),'st'); L.style.setProperty('--c',ST_COL[i]); stLabels.push(L); });
-addLabel('CO₂ қазаны',V(KAZ.co2.x,.15,KAZ.co2.z-.75),'minor');
-addLabel('Энергия қазаны',V(KAZ.energy.x,.15,KAZ.energy.z+.85),'minor');
-addLabel('Цитоплазма',V(-12.4,0.4,-3.9),'zone minor'); addLabel('Митохондрия',V(-6.6,0.4,-3.6),'zone minor'); addLabel('Ішкі мембрана',V(ETC_X(2),1.4,ETC_Z-.6),'zone minor');
-window.__L={glu:addLabel('',V(GLY.glu.x,.5,GLY.glu.z+1.35)),pa:addLabel('',V(GLY.pa.x,.5,GLY.pa.z-1.15)),pb:addLabel('',V(GLY.pb.x,.5,GLY.pb.z+1.15)),
-  gtray:addLabel('',V(GLY.gtray.x,.5,GLY.gtray.z+1.05)),prep:addLabel('',V(GATE.x,.5,GATE.z+1.3)),
-  etc:addLabel('Электрондық-тасымалдау тізбегі<small>1 НАД·Н₂ → 3 АТФ · 1 ФАД·Н₂ → 2 АТФ</small>',V(ETC_X(5.5),.4,ETC_Z+.75),'minor'),
-  syn:addLabel('АТФ-синтаза',V(ETC_X(12.3),2.0,ETC_Z-.55),'minor'),
-  store:addLabel('',V(ST_C.x,.3,ST_C.z+1.1)),
-  grp:GROUPS.map((n,g)=>addLabel('',V(groupCenter(g),ST_C.y+.2,ST_C.z-.75),'grp'))};
+ST_POS.forEach((p,i)=>{ const z=p.z<0?-2.62:2.62;
+  const L=addLabel('<span class="no">'+(i+1)+'</span><span class="nm">'+(i===0?'Бастау · ':'')+PITS[i]+'<small></small></span>',V(p.x,TOP+.02,z),'st'); L.style.setProperty('--c',ST_COL[i]); stLabels.push(L); });
+addLabel('CO₂<small>қазаны</small>',V(-4.78,TOP+.02,0),'kz');
+addLabel('Энергия<small>қазаны</small>',V(4.78,TOP+.02,0),'kz');
+window.__L={glu:addLabel('',V(GLY.glu.x-1.45,.2,GLY.glu.z)),pa:addLabel('',V(GLY.pa.x-1.45,.2,GLY.pa.z)),pb:addLabel('',V(GLY.pb.x-1.45,.2,GLY.pb.z)),
+  gtray:addLabel('',V(GLY.gtray.x-1.45,.2,GLY.gtray.z)),prep:addLabel('',V(GATE.x-1.55,.2,GATE.z)),
+  etc:addLabel('Электрондық-тасымалдау тізбегі<small>митохондрияның ішкі мембранасы</small>',V(6.5,.2,ETC_Z),'minor'),
+  store:addLabel('',V(6.5,.2,ST_C.z)),
+  grp:GROUPS.map((n,g)=>addLabel('',V(groupCenter(g),.1,ST_C.z+.8),'grp'))};
 
 /* --- Камера: кинематикалық ұшу --- */
 function shot(n){
-  const P=n<0?{t:V(-1.5,0,1.2),p:V(-1.5,17,24)}:null; if(P) return P;
-  if(n<=1) return {t:V(-13.0,0,0),p:V(-11.6,8.2,10.6)};
-  if(n===2) return {t:V(-10.6,0,0),p:V(-9.6,8.4,11.2)};
-  if(n<=KEND){ const pit=Math.max(0,STATES[n]._pit), a=pit*Math.PI/4, yaw=Math.sin(a)*.55;
-    const t=V(RING_C.x+Math.sin(a)*.9,0,RING_C.z-Math.cos(a)*.6);
-    return {t,p:V(t.x+Math.sin(yaw)*11.2,10.4,t.z+Math.cos(yaw)*11.2)}; }
-  if(n<TOTAL) return {t:V(3.2,-.6,2.8),p:V(3.0,13.6,18.6)};
-  return {t:V(1.8,-1.2,5.6),p:V(1.5,9.8,17.6)};
+  if(n<0) return {t:V(-1,0,1),p:V(-1,12,17)};
+  if(n<=1) return {t:V(-6.6,0,0),p:V(-5.6,10.2,9.6)};
+  if(n===2) return {t:V(-5.0,0,.6),p:V(-4.2,11.2,11.4)};
+  if(n<=KEND){ const pit=Math.max(0,STATES[n]._pit), px=ST_POS[pit].x; const t=V(px*.3,0,.7);
+    return {t,p:V(t.x+px*.15,14.4,t.z+13.8)}; }
+  if(n<TOTAL) return {t:V(0,0,3.2),p:V(0,12.8,14.6)};
+  return {t:V(0,0,4.6),p:V(0,10.4,14.2)};
 }
-function adjust(S){ const k=narrow()?(innerWidth/innerHeight<.8?1.55:1.25):1; const d=S.p.clone().sub(S.t).multiplyScalar(k); return {t:S.t.clone(),p:S.t.clone().add(d)}; }
+function adjust(S){ const a=host.clientWidth/host.clientHeight, k=narrow()?(a<.8?1.25:1.0):1; const d=S.p.clone().sub(S.t).multiplyScalar(k); return {t:S.t.clone(),p:S.t.clone().add(d)}; }
 flyTo=function(n,instant){ if(!autoCam&&!instant) return; const S=adjust(shot(n));
   if(instant||reduce){ camera.position.copy(S.p); controls.target.copy(S.t); controls.update(); fly=null; return; }
   const d=camera.position.distanceTo(S.p)+controls.target.distanceTo(S.t);
@@ -720,7 +696,7 @@ function resize(){ const w=host.clientWidth,h=host.clientHeight; renderer.setSiz
   camera.updateProjectionMatrix(); }
 addEventListener('resize',()=>{ resize(); if(autoCam) flyTo(step,false); });
 resize();
-camera.position.set(-1.5,17,24); controls.target.set(-1.5,0,1.2); controls.update();
+camera.position.set(-1,12,17); controls.target.set(-1,0,1); controls.update();
 }
 
 /* =========================================================
@@ -750,11 +726,11 @@ const arc=(a,b,t,h)=>{ const p=a.clone().lerp(b,t); p.y+=Math.sin(Math.PI*t)*h; 
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const easeOutBack=t=>{ const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
 function wave(pos,col){ if(!three||reduce) return; const m=new THREE.Mesh(new THREE.RingGeometry(.7,.82,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false}));
-  m.rotation.x=-Math.PI/2; m.position.copy(pos).setY(.05); scene.add(m); waves.push({m,t0:performance.now()}); }
+  m.rotation.x=-Math.PI/2; m.position.copy(pos).setY(TOP+.02); m.scale.set(1,1,1.18); scene.add(m); waves.push({m,t0:performance.now()}); }
 function popUp(pos,list){ if(!three||!pos) return; list.forEach((it,i)=>{ const d=document.createElement('div'); d.className='pop '+it[1]; d.textContent=it[0]; d.style.opacity=0; labelsEl.appendChild(d);
   pops.push({el:d,pos:pos.clone().add(V((i-(list.length-1)/2)*1.1,0,0)),t0:performance.now()+450+i*230}); }); }
 function burst(){ if(!three||reduce) return; const g=new THREE.SphereGeometry(.12,12,8);
-  for(let i=0;i<70;i++){ const m=new THREE.Mesh(g,i%5?MATS_ATP():new THREE.MeshBasicMaterial({color:[0xFF7A59,0x14B8A6,0x3B82F6][i%3]})); m.position.copy(ST_C).add(V((Math.random()-.5)*6,.3,(Math.random()-.5)*1));
+  for(let i=0;i<70;i++){ const m=new THREE.Mesh(g,i%5?MATS_ATP():new THREE.MeshBasicMaterial({color:[0xFF7A59,0x14B8A6,0x3B82F6][i%3]})); m.position.copy(ST_C).add(V((Math.random()-.5)*8,.3,(Math.random()-.5)*.6));
     scene.add(m); confetti.push({m,v:V((Math.random()-.5)*.12,.16+Math.random()*.14,(Math.random()-.5)*.12),t0:performance.now()}); } }
 function MATS_ATP(){ return meshes.e0.material; }
 
@@ -777,20 +753,16 @@ function tick(now){
   if(fly){ let t=(now-fly.s)/fly.dur; if(t>=1){ t=1; } const e=ease(t);
     const p=fly.p0.clone().lerp(fly.p1,e); p.y+=Math.sin(Math.PI*e)*Math.min(4,fly.p0.distanceTo(fly.p1)*.15);
     camera.position.copy(p); controls.target.copy(fly.t0.clone().lerp(fly.t1,e)); if(t>=1) fly=null; }
-  if(!started&&!reduce){ const a=now*0.00006; camera.position.set(-1.5+Math.sin(a)*25,15,1.2+Math.cos(a)*25); controls.target.set(-1.5,0,1.2); }
+  if(!started&&!reduce){ const a=now*0.00008; camera.position.set(-1+Math.sin(a)*17,11,1+Math.cos(a)*17); controls.target.set(-1,0,1); }
   controls.update();
-  // бекеттер
+  // белсенді отау
   const pulse=.5+.5*Math.sin(now/320), act=current._pit;
-  stations.forEach((S,i)=>{ const on=i===act; S.ring.material.emissiveIntensity+=((on?.55+.45*pulse:0)-S.ring.material.emissiveIntensity)*.15;
-    S.beam.material.opacity+=((on?.12+.06*pulse:0)-S.beam.material.opacity)*.12; const y=on&&!reduce?.07*pulse:0; S.g.position.y+=(y-S.g.position.y)*.2; });
-  // ағын
-  if(!reduce) flow.forEach(f=>{ const a=((f.o+now*0.00004)%1)*Math.PI*2; f.m.position.set(RING_C.x+Math.sin(a)*RING_R,.06,RING_C.z-Math.cos(a)*RING_R); });
-  else flow.forEach(f=>{ const a=f.o*Math.PI*2; f.m.position.set(RING_C.x+Math.sin(a)*RING_R,.06,RING_C.z-Math.cos(a)*RING_R); });
+  stations.forEach((S,i)=>{ const on=i===act; S.ring.material.emissiveIntensity+=((on?.45+.45*pulse:0)-S.ring.material.emissiveIntensity)*.15;
+    S.beam.material.opacity+=((on?.35+.25*pulse:0)-S.beam.material.opacity)*.15; });
   // толқындар
   waves=waves.filter(w=>{ const t=(now-w.t0)/1300; if(t>1){ scene.remove(w.m); w.m.geometry.dispose(); return false; } const s=1+t*2.2; w.m.scale.set(s,s,s); w.m.material.opacity=.7*(1-t); return true; });
   // конфетти
-  confetti=confetti.filter(c=>{ const t=(now-c.t0)/3200; if(t>1){ scene.remove(c.m); return false; } c.v.y-=.0045*dt/16; c.m.position.add(c.v.clone().multiplyScalar(dt/16)); if(c.m.position.y<ST_C.y+.12){ c.m.position.y=ST_C.y+.12; c.v.y*=-.45; c.v.x*=.8; c.v.z*=.8; } return true; });
-  if(!reduce){ dots.rotation.y=Math.sin(now*0.00005)*.02; syn.children[1].rotation.y=now*0.002; }
+  confetti=confetti.filter(c=>{ const t=(now-c.t0)/3200; if(t>1){ scene.remove(c.m); return false; } c.v.y-=.0045*dt/16; c.m.position.add(c.v.clone().multiplyScalar(dt/16)); if(c.m.position.y<ST_C.y+.12&&Math.abs(c.m.position.z-ST_C.z)<.6&&Math.abs(c.m.position.x)<5){ c.m.position.y=ST_C.y+.12; c.v.y*=-.45; c.v.x*=.8; c.v.z*=.8; } return true; });
   renderer.render(scene,camera);
   // белгілерді экранға проекциялау
   const w=host.clientWidth,h=host.clientHeight, r=host.getBoundingClientRect();
@@ -825,10 +797,12 @@ const SEGS=[];
     h+='<path class="seg2" d="M'+P(R,a0)+' A'+R+' '+R+' 0 0 1 '+P(R,a1)+' L'+P(r,a1)+' A'+r+' '+r+' 0 0 0 '+P(r,a0)+'Z" fill="#ECE7E1"/>'; }
   h+='<text x="60" y="66" text-anchor="middle" class="big" id="atpNum">0</text><text x="60" y="81" text-anchor="middle" class="sm">АТФ</text>';
   svg.innerHTML=h; svg.querySelectorAll('.seg2').forEach(p=>SEGS.push(p)); })();
-// шағын сақина картасы
-(function(){ let h='<circle cx="32" cy="32" r="22" fill="none" stroke="#EFE7DF" stroke-width="3"/>';
-  for(let i=0;i<8;i++){ const a=i*Math.PI/4; h+='<circle class="rm" cx="'+(32+Math.sin(a)*22).toFixed(1)+'" cy="'+(32-Math.cos(a)*22).toFixed(1)+'" r="5" fill="'+ST_COL[i]+'" opacity=".35"/>'; }
-  h+='<text x="32" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#14213A" font-family="Montserrat,Inter,sans-serif" id="rmT"></text>'; $('ringmap').innerHTML=h; })();
+// шағын тақта картасы (2 қатар отау + 2 қазан)
+(function(){ let h='<rect x="1" y="1" width="76" height="48" rx="9" fill="#E7BC84" stroke="#B77A43" stroke-width="1.5"/>';
+  const P=[[12,11],[30,11],[48,11],[66,11],[66,39],[48,39],[30,39],[12,39]];
+  P.forEach((q,i)=>{ h+='<ellipse class="rm" cx="'+q[0]+'" cy="'+q[1]+'" rx="7" ry="6" fill="#8E5426" stroke="#F2D28F" stroke-width="1.4"/>'; });
+  h+='<rect x="6" y="21.5" width="31" height="7" rx="3.5" fill="#8E5426"/><rect x="41" y="21.5" width="31" height="7" rx="3.5" fill="#8E5426"/>';
+  h+='<text x="39" y="28" text-anchor="middle" font-size="0" id="rmT"></text>'; $('ringmap').innerHTML=h; })();
 
 const MOLN=['Қымыздықсірке қышқылы','Лимон қышқылы','Лимон қышқылы (қайта құрылды)','6 көміртекті молекула','5 көміртекті молекула','4 көміртекті молекула','4 көміртекті молекула','4 көміртекті молекула','Қымыздықсірке қышқылы'];
 function molecule(n){
@@ -838,11 +812,11 @@ function molecule(n){
   else if(n===1){ groups=[3,3]; name='2 × пирожүзім қышқылы'; kick='Гликолиз'; }
   else if(n===2){ groups=[2,2]; name='2 × ацетил-КоА'; outs=2; kick='Митохондрияға өту'; }
   else { const o=n-K0,k=o<=0?0:((o-1)%8)+1; const cnt=Object.keys(STATES[n]).filter(id=>id[0]!=='_'&&typeOf(id)==='carbon'&&STATES[n][id].where==='pit').length;
-    groups=[cnt]; name=MOLN[k]; kick=(o<=8?'1':'2')+'-айналым · '+(STATES[n]._pit+1)+'-бекет'; if(k===1) news=2; if(k===4||k===5) outs=1; }
+    groups=[cnt]; name=MOLN[k]; kick=(o<=8?'1':'2')+'-айналым · '+(STATES[n]._pit+1)+'-отау'; if(k===1) news=2; if(k===4||k===5) outs=1; }
   $('molK').textContent=kick; $('molT').textContent=name;
   let h=''; groups.forEach((g,gi)=>{ h+='<span class="ag">'; for(let i=0;i<g;i++) h+='<span class="at'+(news&&i>=g-news?' new':'')+'" style="animation-delay:'+(i*45)+'ms"></span>'; if(outs&&(groups.length===1||gi<outs)) h+='<span class="at out"></span>'; h+='</span>'; });
   $('molD').innerHTML=h;
-  const pit=n>=K0?STATES[n]._pit:-1; document.querySelectorAll('#ringmap .rm').forEach((c,i)=>{ c.setAttribute('opacity',i===pit?'1':'.3'); c.setAttribute('r',i===pit?'7':'5'); });
+  const pit=n>=K0?STATES[n]._pit:-1; document.querySelectorAll('#ringmap .rm').forEach((c,i)=>{ c.setAttribute('fill',i===pit?'#14B8A6':'#8E5426'); c.setAttribute('stroke',i===pit?'#fff':'#F2D28F'); });
   $('rmT').textContent=n<K0?'—':(groups[0]+'C');
 }
 function tweenNum(el,to){ const from=+el.textContent||0; if(from===to) return; el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),350);
@@ -854,13 +828,13 @@ function atpChart(s){ const filled=new Set(Object.keys(s).filter(id=>id[0]!=='_'
   $('tG').style.width=g/2*100+'%'; $('tK').style.width=k/2*100+'%'; $('tE').style.width=e/34*100+'%'; }
 function popsFor(n,p){
   if(!three||n!==p+1) return;
-  if(n===1) return popUp(GLY.glu.clone().setY(.6),[['+2 АТФ (таза)','atp'],['+2 НАД·Н₂','nadh']]);
+  if(n===1) return popUp(GLY.glu.clone().setY(.5),[['+2 АТФ (таза)','atp'],['+2 НАД·Н₂','nadh']]);
   if(n===2) return popUp(GATE.clone().setY(.6),[['+2 CO₂','co2'],['+2 НАД·Н₂','nadh']]);
   const a=STATES[p]._counts,b=STATES[n]._counts;
   if(n>=K0&&n<=KEND){ const pit=STATES[n]._pit,k=((n-K0-1)%8)+1,L=[];
     if(n>K0&&k===1) L.push(['+ацетил-КоА (2C)','c']); if(b.co2>a.co2) L.push(['+1 CO₂','co2']); if(b.nadh>a.nadh) L.push(['+1 НАД·Н₂','nadh']); if(b.fadh>a.fadh) L.push(['+1 ФАД·Н₂','fadh']); if(b.atp>a.atp) L.push(['+1 АТФ','atp']);
-    if(L.length&&pit>=0) popUp(ST_POS[pit].clone().setY(.6),L); return; }
-  if(b.all>a.all) popUp(n===TOTAL?V(ST_C.x,0,ST_C.z):V(ETC_X(12.3),1.2,ETC_Z),[['+'+(b.all-a.all)+' АТФ','atp']]);
+    if(L.length&&pit>=0) popUp(ST_POS[pit].clone().setY(.7),L); return; }
+  if(b.all>a.all) popUp(n===TOTAL?V(ST_C.x,.4,ST_C.z):V(0,.6,ETC_Z),[['+'+(b.all-a.all)+' АТФ','atp']]);
 }
 let toastT=0; function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1800); }
 function splash(ph){ if(reduce) return; const s=$('splash'); s.style.setProperty('--pc',PH_COL[ph]); $('splK').textContent=(ph+1)+'-кезең'; $('splT').textContent=PH_NAME[ph]; s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); }
@@ -904,8 +878,8 @@ function render(n,animate){
     L.pa.innerHTML=n>=1?nm+' 1<small>'+(cA?cA+' атом көміртек':(n>K0?'циклге кірді':''))+'</small>':'';
     L.pb.innerHTML=n>=1?nm+' 2<small>'+(cB?cB+' атом көміртек':(o>8?'циклге кірді':''))+'</small>':'';
     L.gtray.innerHTML=n>=1?'Гликолизден<small>'+(n>KEND?'НАД·Н₂ тізбекке өтті':'2 НАД·Н₂')+'</small>':'';
-    L.prep.innerHTML=n>=K0-1?'Мембрана қақпасы<small>'+(n>KEND+1?'2 CO₂ (НАД·Н₂ тізбекке өтті)':'2 CO₂ + 2 НАД·Н₂')+'</small>':'Мембрана қақпасы';
-    L.store.innerHTML='АТФ батареясы<small>'+(c.all?c.all+' АТФ':'бос')+'</small>';
+    L.prep.innerHTML=n>=K0-1?'Дайындықтан<small>'+(n>KEND+1?'2 CO₂ (НАД·Н₂ тізбекке өтті)':'2 CO₂ + 2 НАД·Н₂')+'</small>':'';
+    L.store.innerHTML='АТФ қоймасы<small>'+(c.all?c.all+' АТФ':'бос')+'</small>';
     let base=0; GROUPS.forEach((g,gi)=>{ let ok=true; for(let j=0;j<g;j++){ if(!Object.keys(current).some(id=>current[id]&&current[id].where==='store'&&current[id].slot===base+j)){ ok=false; break; } } L.grp[gi].textContent=ok?g:''; base+=g; });
     if(animate&&current._pit>=0&&current._pit!==prev._pit) wave(ST_POS[current._pit],new THREE.Color(ST_COL[current._pit]));
     flyTo(n,!animate&&!started);
