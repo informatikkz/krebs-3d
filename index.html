@@ -3,366 +3,419 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Кребс шеңбері: интерактивті 3D модель · 38 АТФ</title>
-<meta name="description" content="Кребс циклінің интерактивті 3D моделі: глюкоза → пирожүзім қышқылы → ацетил-КоА → Кребс циклі (2 айналым) → электрондық-тасымалдау тізбегі → 38 АТФ. Биология сабағына арналған қадамдық оқу моделі.">
-<meta name="theme-color" content="#EEF3FF">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%235B6CFF' stroke-width='8' stroke-dasharray='120 20'/%3E%3Ccircle cx='32' cy='10' r='6' fill='%23F2B632'/%3E%3C/svg%3E">
+<title>Митохондрияға саяхат · Кребс циклі және 38 АТФ (3D)</title>
+<meta name="description" content="Жасушалық тыныс алудың интерактивті 3D саяхаты: глюкоза → гликолиз → ацетил-КоА → Кребс циклі (2 айналым) → электрондық-тасымалдау тізбегі → 38 АТФ. Биология сабағына арналған.">
+<meta name="theme-color" content="#FBF6F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF7A59'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='13' fill='none' stroke='white' stroke-width='5'/%3E%3Cpath d='M16 32c4-7 8 7 12 0s8 7 12 0 6 5 8 0' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light;
-  --bg1:#F4F7FF; --bg2:#EAF6F4; --bg3:#F7EEFB;
-  --surface:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
-  --ink:#1B2240; --muted:#5D6787; --line:rgba(91,108,255,.14);
-  --accent:#5B6CFF; --accent2:#22B8CF; --accent-ink:#FFFFFF; --soft:#EEF1FF;
-  --c-carbon:#FFFFFF; --c-nadh:#3D7FE0; --c-fadh:#9B6BEA; --c-atp:#F2B632;
-  --ph-prep:#F59E7A; --ph-krebs:#5B6CFF; --ph-etc:#22B8CF;
-  --shadow:0 10px 30px -12px rgba(40,52,120,.25),0 2px 6px rgba(40,52,120,.06);
-  --r:22px;
+  --ink:#14213A; --ink2:#3C4A66; --muted:#7A859C;
+  --glass:rgba(255,255,255,.72); --glass2:rgba(255,255,255,.9); --stroke:rgba(20,33,58,.08);
+  --coral:#FF7A59; --coral2:#FFB199; --teal:#14B8A6; --sky:#38BDF8; --violet:#8B5CF6;
+  --gold:#F5B82E; --nadh:#3B82F6; --fadh:#A855F7; --co2:#94A3B8;
+  --ph0:#FF7A59; --ph1:#14B8A6; --ph2:#3B82F6;
+  --sh:0 24px 60px -24px rgba(20,33,58,.28),0 4px 14px -6px rgba(20,33,58,.10);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --hud-top:84px;
 }
 *{box-sizing:border-box}
-html{height:100%}
-body{margin:0;min-height:100%;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.5;
-  background:
-    radial-gradient(1200px 600px at 10% -10%, #DCE4FF 0%, transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, #D9F4EF 0%, transparent 55%),
-    radial-gradient(900px 700px at 50% 110%, #F6E3F8 0%, transparent 60%),
-    linear-gradient(180deg,var(--bg1),var(--bg2));
-  background-attachment:fixed;
-  padding-top:env(safe-area-inset-top,0px);
+html,body{height:100%}
+body{margin:0;overflow:hidden;font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);font-size:15.5px;line-height:1.55;
+  background:radial-gradient(1100px 700px at 15% 0%,#FFE9DF 0%,transparent 60%),radial-gradient(1000px 700px at 100% 30%,#DDF6F2 0%,transparent 60%),radial-gradient(900px 600px at 40% 110%,#E3EEFF 0%,transparent 60%),#FBF6F0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:12px}
+.f-head{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em}
+
+/* ===== 3D сахна ===== */
+#scene{position:fixed;inset:0;z-index:0}
+#cv{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-size:11.5px;font-weight:600;color:var(--ink2);background:rgba(255,255,255,.82);padding:3px 9px;border-radius:999px;border:1px solid var(--stroke);box-shadow:0 6px 16px -10px rgba(20,33,58,.5);transition:opacity .3s,background .3s,color .3s,transform .3s}
+.lb:empty{display:none}
+.lb small{display:block;font-size:10px;color:var(--muted);font-weight:600;text-align:center}
+.lb small:empty{display:none}
+.lb.st{width:26px;height:26px;padding:0;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:var(--c);border:2px solid #fff}
+.lb.st .nm{display:none}
+.lb.st.on{width:auto;height:auto;padding:6px 12px;border-radius:14px;font-size:12.5px;transform:translate(-50%,-50%) scale(1.04);box-shadow:0 14px 30px -12px var(--c)}
+.lb.st.on .no{display:none}
+.lb.st.on .nm{display:block;text-align:center}
+.lb.st.on small{color:rgba(255,255,255,.9)}
+.lb.grp{background:var(--gold);color:#3b2a00;border:0;font-weight:800;font-size:12px}
+.lb.zone{font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);background:rgba(255,255,255,.65)}
+.pop{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;color:#fff;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(20,33,58,.6)}
+.pop.nadh{background:var(--nadh)}.pop.fadh{background:var(--fadh)}.pop.atp{background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#3b2a00}.pop.co2{background:#64748B}.pop.c{background:linear-gradient(135deg,var(--coral),#FF9F43)}
+
+/* ===== Жоғарғы жолақ ===== */
+.top{position:fixed;left:16px;right:16px;top:14px;z-index:5;display:flex;align-items:center;gap:14px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:11px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8);border-radius:18px;padding:7px 14px 7px 7px;box-shadow:var(--sh)}
+.brand i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--coral),#FF9F43);display:grid;place-items:center;box-shadow:0 8px 18px -8px var(--coral)}
+.brand b{display:block;font-size:15px;line-height:1.1}
+.brand span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.phases{flex:1;display:flex;justify-content:center}
+.seg{display:flex;gap:4px;background:var(--glass);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:4px;box-shadow:var(--sh)}
+.seg button{position:relative;padding:8px 14px 10px;border-radius:12px;font-weight:700;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;transition:color .3s,background .3s}
+.seg button i{width:20px;height:20px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff;background:var(--pc);opacity:.55;transition:opacity .3s}
+.seg button .pg{position:absolute;left:12px;right:12px;bottom:4px;height:3px;border-radius:3px;background:rgba(20,33,58,.07);overflow:hidden}
+.seg button .pg em{display:block;height:100%;width:0;background:var(--pc);border-radius:3px;transition:width .6s var(--ease)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 6px 16px -10px rgba(20,33,58,.4)}
+.seg button.on i{opacity:1}
+.tbtns{display:flex;gap:8px}
+.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--glass);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);box-shadow:var(--sh);transition:transform .2s var(--ease),background .2s}
+.ib:hover{transform:translateY(-2px)}
+.ib.on{background:var(--ink);color:#fff}
+.ib svg{width:19px;height:19px}
+
+/* ===== Оқиға картасы (сол жақ) ===== */
+.story{position:fixed;left:16px;top:var(--hud-top);bottom:122px;width:420px;z-index:4;display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:26px;box-shadow:var(--sh);overflow:hidden}
+.story-in{flex:1;overflow-y:auto;padding:22px 22px 18px;scrollbar-width:thin}
+.kick{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.stepno{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:30px;line-height:1;color:var(--pc);letter-spacing:-.04em}
+.stepno small{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0;margin-left:2px}
+.tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,white);padding:4px 10px;border-radius:999px}
+.story h2{font-family:Montserrat,Inter,sans-serif;font-size:25px;line-height:1.18;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.story p.w{margin:0 0 16px;color:var(--ink2)}
+.anim>*{animation:rise .6s var(--ease) both}
+.anim>*:nth-child(2){animation-delay:.05s}.anim>*:nth-child(3){animation-delay:.1s}.anim>*:nth-child(4){animation-delay:.15s}.anim>*:nth-child(5){animation-delay:.2s}.anim>*:nth-child(6){animation-delay:.25s}
+.anim.back>*{animation-name:riseb}
+@keyframes rise{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes riseb{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+
+/* молекула + сақина картасы */
+.molbox{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--stroke);margin-bottom:16px}
+.molbox[hidden]{display:none}
+.ringmap{width:64px;height:64px;flex:none}
+.molbox .mt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.molbox .mn{font-weight:700;font-size:14.5px;line-height:1.3;margin:2px 0 7px}
+.atoms{display:flex;flex-wrap:wrap;gap:8px}
+.ag{display:flex;gap:4px;padding:4px 6px;border-radius:999px;background:#F3F1EE}
+.at{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,#F4F1EC 50%,#CFC7BB 100%);border:1px solid #CDBFAE;animation:atin .5s var(--ease) both;position:relative}
+.at.new{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,122,89,.3)}
+.at.out{animation:atout 1.8s ease forwards;border-style:dashed}
+.at.out::after{content:'CO₂';position:absolute;left:50%;top:-15px;transform:translateX(-50%);font-size:9px;font-weight:800;color:#64748B}
+@keyframes atin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes atout{0%{opacity:1}70%{opacity:.8;transform:translateY(-8px)}100%{opacity:.25;transform:translateY(-10px) scale(.8)}}
+
+/* сұрақ: аударылатын карта */
+.flip{perspective:1200px;margin-bottom:14px}
+.flip-in{display:grid;transition:transform .7s var(--ease);transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:15px 16px;min-height:120px;display:flex;flex-direction:column;gap:10px}
+.face.front{background:linear-gradient(135deg,#FFF3EE,#FFF9F5);border:1px solid #FFD9CC}
+.face.backf{background:linear-gradient(135deg,#E9FBF7,#F2FDFB);border:1px solid #BDEFE5;transform:rotateY(180deg)}
+.face .qh{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--coral)}
+.face.backf .qh{color:var(--teal)}
+.face .qt{font-weight:700;color:var(--ink)}
+.face .qb{align-self:flex-start;margin-top:auto;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:11px;background:#fff;border:1.5px solid currentColor}
+.face.front .qb{color:var(--coral)}.face.backf .qb{color:var(--teal)}
+.sum{display:none;padding:14px 16px;border-radius:18px;color:#fff;font-weight:600;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 60%,#14213A));box-shadow:0 16px 30px -18px var(--pc)}
+.sum.show{display:block}
+.sum b{display:block;font-family:Montserrat,Inter,sans-serif;font-size:12px;letter-spacing:.07em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+
+/* ===== HUD (оң жақ) ===== */
+.hud{position:fixed;right:16px;top:var(--hud-top);width:272px;z-index:4;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - var(--hud-top) - 122px);overflow-y:auto;scrollbar-width:none}
+.card{background:var(--glass);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:var(--sh);padding:14px}
+.card h4{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#fff;border-radius:14px;padding:8px 10px;border:1px solid var(--stroke);display:flex;align-items:center;gap:9px}
+.orb{width:22px;height:22px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0%,var(--oc) 45%,color-mix(in srgb,var(--oc) 70%,black) 100%);box-shadow:0 4px 10px -4px var(--oc)}
+.stat b{display:block;font-family:Montserrat,Inter,sans-serif;font-size:19px;line-height:1;font-weight:800;transition:transform .3s var(--ease),color .3s}
+.stat b.bump{transform:scale(1.3);color:var(--coral)}
+.stat span{font-size:11px;color:var(--muted);font-weight:600}
+.atpwrap{display:flex;gap:12px;align-items:center}
+.atpwrap svg{width:110px;height:110px;flex:none}
+.atpwrap .seg2{transition:fill .5s}
+.atpwrap .big{font-family:Montserrat,Inter,sans-serif;font-size:30px;font-weight:900;fill:var(--ink)}
+.atpwrap .sm{font-size:9.5px;font-weight:700;fill:var(--muted)}
+.src{display:grid;gap:7px;font-size:12.5px;flex:1}
+.src .r{display:flex;justify-content:space-between;gap:6px}
+.src .r b{font-weight:800}
+.src .tr{height:5px;border-radius:5px;background:rgba(20,33,58,.07);overflow:hidden;margin-top:2px}
+.src .tr i{display:block;height:100%;width:0;border-radius:5px;transition:width .7s var(--ease)}
+.ba ul{list-style:none;margin:0;padding:0;font-size:13px}
+.ba li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.ba li .v{margin-left:auto;font-weight:800}
+.ba li.done .v{color:var(--teal)}
+.ba .orb{width:14px;height:14px}
+.ba .sub{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:8px 0 2px}
+.ba .eq,.ba .prep{font-size:12px;color:var(--muted);margin:6px 0 0}
+details.ba summary{list-style:none;cursor:pointer}
+details.ba summary::-webkit-details-marker{display:none}
+details.ba summary h4{margin:0}
+details.ba[open] summary h4{margin-bottom:10px}
+details.ba summary h4::after{content:'＋';font-size:13px}
+details.ba[open] summary h4::after{content:'－'}
+
+/* ===== Төменгі уақыт сызығы ===== */
+.dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(980px,calc(100% - 32px));z-index:5;display:flex;align-items:center;gap:14px;background:var(--glass2);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:var(--sh);padding:12px 14px}
+.ctl{display:flex;gap:8px;align-items:center}
+.cb{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#fff;border:1px solid var(--stroke);transition:transform .2s var(--ease),box-shadow .2s,opacity .2s}
+.cb:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(20,33,58,.5)}
+.cb:disabled{opacity:.35;cursor:default}
+.cb svg{width:20px;height:20px}
+.cb.play.on{background:#E7FAF6;border-color:var(--teal);color:#0F766E}
+.next{height:52px;padding:0 20px 0 22px;border-radius:17px;display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pc,var(--coral)),color-mix(in srgb,var(--pc,var(--coral)) 65%,#14213A));box-shadow:0 14px 28px -14px var(--pc,var(--coral));white-space:nowrap;transition:transform .2s var(--ease),filter .2s}
+.next:hover:not(:disabled){transform:translateY(-2px);filter:saturate(1.15)}
+.next:disabled{opacity:.5;cursor:default}
+.next svg{width:18px;height:18px}
+.tl{flex:1;position:relative;height:46px;touch-action:none;cursor:pointer;min-width:0}
+.tl .line{position:absolute;left:8px;right:8px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(20,33,58,.08)}
+.tl .fill{position:absolute;left:8px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,var(--ph0),var(--ph1) 55%,var(--ph2));width:0;transition:width .6s var(--ease)}
+.tl .nd{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2.5px solid #D5DAE3;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.tl .nd.done{border-color:var(--nc);background:var(--nc)}
+.tl .nd.now{transform:scale(1.7);border-color:var(--nc);background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--nc) 25%,transparent)}
+.tl .nd.big{width:14px;height:14px;margin:-7px 0 0 -7px}
+.tl .tip{position:absolute;bottom:100%;transform:translateX(-50%);margin-bottom:4px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:9px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.tl:hover .tip.show{opacity:1}
+
+/* ===== Кезең заставкасы, кіріспе, қорытынды ===== */
+.splash{position:fixed;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none}
+.splash div{text-align:center;opacity:0}
+.splash.go div{animation:spl 1.7s var(--ease) both}
+.splash small{display:block;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--pc)}
+.splash b{display:block;font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:clamp(34px,6vw,72px);letter-spacing:-.04em;color:var(--ink);text-shadow:0 10px 40px rgba(255,255,255,.9)}
+@keyframes spl{0%{opacity:0;transform:scale(.9) translateY(20px);filter:blur(8px)}25%{opacity:1;transform:none;filter:none}75%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.05) translateY(-14px);filter:blur(6px)}}
+.ov{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,rgba(251,246,240,.55),rgba(251,246,240,.85));backdrop-filter:blur(3px);transition:opacity .6s var(--ease),visibility .6s}
+.ov.hide{opacity:0;visibility:hidden}
+.ovc{max-width:620px;width:100%;text-align:center;background:rgba(255,255,255,.82);backdrop-filter:blur(24px);border:1px solid #fff;border-radius:32px;padding:34px 30px 28px;box-shadow:0 40px 100px -40px rgba(20,33,58,.45);animation:ovin .9s var(--ease) both}
+@keyframes ovin{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.ovc .eyebrow{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);background:#FFF0EA;padding:6px 12px;border-radius:999px}
+.ovc h1{font-family:Montserrat,Inter,sans-serif;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px;font-weight:900}
+.ovc h1 em{font-style:normal;background:linear-gradient(90deg,var(--coral),#FF9F43 40%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ovc p{color:var(--ink2);margin:0 auto 18px;max-width:500px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+.chips span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--stroke);padding:7px 12px;border-radius:999px}
+.chips i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cta{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:#fff;padding:15px 28px;border-radius:18px;background:linear-gradient(135deg,var(--coral),#FF9F43);box-shadow:0 18px 34px -16px var(--coral);transition:transform .2s var(--ease)}
+.cta:hover{transform:translateY(-2px) scale(1.02)}
+.cta.alt{background:#fff;color:var(--ink);border:1px solid var(--stroke);box-shadow:none;margin-left:8px}
+.keys{margin-top:16px;font-size:12.5px;color:var(--muted)}
+.keys kbd{font-family:inherit;font-weight:700;background:#fff;border:1px solid var(--stroke);border-bottom-width:2px;padding:1px 7px;border-radius:7px;color:var(--ink2)}
+.total{font-family:Montserrat,Inter,sans-serif;font-weight:900;font-size:96px;line-height:1;letter-spacing:-.05em;background:linear-gradient(180deg,#FCD34D,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 4px}
+.brk{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.brk div{background:#fff;border:1px solid var(--stroke);border-radius:16px;padding:10px 14px;min-width:120px}
+.brk b{display:block;font-family:Montserrat,Inter,sans-serif;font-size:24px;font-weight:900;color:var(--c)}
+.brk span{font-size:12px;color:var(--muted);font-weight:600}
+.eqn{font-weight:700;color:var(--ink2);background:#F7F3EE;border-radius:12px;padding:10px 12px;margin-bottom:18px;font-size:14px}
+.err{position:fixed;inset:0;z-index:9;display:none;place-items:center;text-align:center;padding:30px;color:var(--ink2);background:rgba(251,246,240,.95)}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:6;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:12px;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.show{opacity:.92}
+
+/* ===== Планшет және телефон ===== */
+@media (max-width:1180px){.hud{width:236px}.story{width:370px}}
+@media (max-width:980px){
+  body{overflow:auto}
+  #scene{position:fixed;top:0;left:0;right:0;bottom:auto;height:52vh;height:52dvh}
+  #labels{bottom:auto;height:52vh;height:52dvh}
+  .top{top:10px;left:10px;right:10px;gap:8px}
+  .brand{padding:5px 10px 5px 5px;border-radius:14px}.brand i{width:32px;height:32px;border-radius:10px}.brand b{font-size:13px}.brand span{display:none}
+  .phases{display:none}
+  .ib{width:38px;height:38px;border-radius:12px}
+  .wrap-m{position:relative;z-index:4;margin-top:calc(52vh - 26px);margin-top:calc(52dvh - 26px);padding:0 10px 110px;display:flex;flex-direction:column;gap:12px}
+  .story{position:relative;inset:auto;width:auto;top:auto;bottom:auto;border-radius:24px}
+  .story-in{overflow:visible;padding:18px 18px 16px}
+  .story::before{content:'';display:block;width:42px;height:5px;border-radius:5px;background:rgba(20,33,58,.15);margin:9px auto 0}
+  .story h2{font-size:21px}
+  .hud{position:relative;inset:auto;width:auto;max-height:none;overflow:visible}
+  .dock{bottom:10px;width:calc(100% - 20px);padding:8px 10px;gap:8px;border-radius:20px}
+  .dock .tl{display:none}
+  .dock .ctl{flex:1;justify-content:space-between}
+  .next{flex:1;justify-content:center;height:48px}
+  .cb{width:44px;height:44px}
+  .mstep{display:flex!important}
+  .toast{top:60px}
 }
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-/* ---------- Header ---------- */
-header{max-width:1280px;margin:0 auto;padding:20px 20px 6px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;gap:14px;align-items:center}
-.logo{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 20px -8px rgba(91,108,255,.7)}
-.logo svg{width:32px;height:32px}
-.kicker{display:inline-flex;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:2px 0 0;font-weight:800;letter-spacing:-.02em}
-h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.helpbtn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);font-weight:600;font-size:14px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
-.intro{max-width:1280px;margin:0 auto;padding:0 20px}
-.intro p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:900px}
-.howto{display:none;margin:10px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);font-size:14.5px;color:var(--ink);max-width:900px}
-.howto.show{display:block}
-.howto ul{margin:0;padding-left:18px}
-.howto kbd{background:var(--soft);border-radius:6px;padding:1px 6px;font-family:inherit;font-weight:600;font-size:13px}
-
-/* ---------- Phase stepper ---------- */
-.phases{max-width:1280px;margin:14px auto 0;padding:0 20px}
-.track{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:blur(12px);padding:10px 12px;display:flex;gap:10px;align-items:center;overflow-x:auto}
-.phase{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px}
-.phase .ph-name{overflow:hidden;text-overflow:ellipsis;display:block;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;background:none;border:0;padding:0;text-align:left}
-.phase .ph-name i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
-.phase.cur .ph-name{color:var(--ink)}
-.dots{display:flex;gap:3px}
-.dots button{flex:1 1 0;min-width:6px;height:8px;border-radius:6px;border:0;padding:0;background:#DDE3F5;transition:background .25s, transform .2s}
-.dots button:hover{transform:scaleY(1.5)}
-.dots button.done{background:var(--pc)}
-.dots button.now{background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 30%,transparent);transform:scaleY(1.4)}
-.phase[data-ph="prep"]{--pc:var(--ph-prep);flex-grow:3}
-.phase[data-ph="krebs"]{--pc:var(--ph-krebs);flex-grow:12}
-.phase[data-ph="etc"]{--pc:var(--ph-etc);flex-grow:5}
-
-/* ---------- Layout ---------- */
-.layout{max-width:1280px;margin:0 auto;padding:14px 20px 130px;display:grid;gap:16px}
-@media (min-width:980px){.layout{grid-template-columns:minmax(0,1.65fr) minmax(360px,1fr);align-items:start;padding-bottom:40px}}
-
-/* ---------- Stage ---------- */
-.stage{position:relative;height:min(68vh,640px);min-height:360px;border-radius:var(--r);overflow:hidden;
-  background:radial-gradient(ellipse at 50% 30%,#FFFFFF 0%,#EEF2FF 55%,#E3EAFB 100%);
-  border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow),inset 0 0 0 1px rgba(91,108,255,.08)}
-@media (max-width:620px){.stage{height:58vh;min-height:330px}}
-.stage:fullscreen{border-radius:0;height:100vh}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}
-.labels{position:absolute;inset:0;pointer-events:none}
-.lbl{position:absolute;transform:translate(-50%,-50%);text-align:center;max-width:150px;font-size:11.5px;line-height:1.2;color:var(--ink);
-  background:rgba(255,255,255,.86);border:1px solid rgba(91,108,255,.12);border-radius:9px;padding:3px 8px;box-shadow:0 4px 12px -6px rgba(30,40,90,.35);white-space:normal;transition:background .3s,color .3s}
-.lbl:empty{display:none!important}
-.lbl b{display:block;font-size:11.5px;font-weight:700}
-.lbl .cc,.lbl .tag{font-size:10.5px;color:var(--muted);display:block}
-.lbl .cc:empty{display:none}
-.lbl .tag{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:9.5px}
-.lbl.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 8px 20px -6px rgba(91,108,255,.7)}
-.lbl.on .cc,.lbl.on .tag{color:rgba(255,255,255,.92)}
-.lbl .no{display:none;font-style:normal;font-weight:800}
-.lbl.num{min-width:30px;padding:2px 6px;background:var(--c-atp);border-color:transparent}
-.lbl.num b{font-size:13px;color:#3A2A00}
-.counters{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 150px)}
-.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:4px 11px 4px 6px;font-size:13px;font-weight:600;box-shadow:0 4px 12px -8px rgba(30,40,90,.4)}
-.chip b{font-weight:800;min-width:1ch;display:inline-block;transition:transform .25s}
-.chip b.bump{transform:scale(1.45);color:var(--accent)}
-.chip.total{background:linear-gradient(135deg,#FFF6DC,#FFE7A6);border-color:#F2B632}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(27,34,64,.18);box-shadow:inset -2px -2px 3px rgba(0,0,0,.08),inset 2px 2px 3px rgba(255,255,255,.7)}
-.tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}
-.tool{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.9);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 12px -8px rgba(30,40,90,.4);padding:0}
-.tool svg{width:19px;height:19px}
-.tool.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.8);padding:5px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;transition:opacity .6s}
-.hint.gone{opacity:0}
-.err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);background:rgba(255,255,255,.9)}
-
-/* ---------- Panel ---------- */
-.panel{background:var(--surface);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;font-weight:600}
-.round{color:#fff;border-radius:999px;padding:3px 11px;font-weight:700;font-size:12.5px;background:var(--pcol,var(--accent))}
-.bar{height:6px;background:#E3E8F8;border-radius:6px;margin:10px 0 16px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ph-prep),var(--accent),var(--accent2));width:0;transition:width .5s cubic-bezier(.4,1.4,.6,1);border-radius:6px}
-h2{font-size:22px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
-.what{margin:0 0 16px;color:#2D365A}
-.card{border-radius:16px;background:var(--surface-solid);border:1px solid var(--line)}
-.qa{padding:14px 14px 12px;background:linear-gradient(135deg,#F3F5FF,#F0FBFA);border:1px solid var(--line);border-radius:16px}
-.qa .qh{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent);text-transform:uppercase;margin:0 0 4px}
-.q{margin:0 0 10px;font-weight:700}
-.ans{margin:10px 0 0;padding:10px 12px;background:#fff;border-radius:12px;border-left:4px solid var(--accent2);display:none;animation:pop .35s ease}
-.ans.show{display:block}
-@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.reveal{font-size:14px;font-weight:700;background:#fff;color:var(--accent);border:1.5px solid var(--accent);border-radius:11px;padding:7px 14px}
-.reveal:hover{background:var(--accent);color:#fff}
-.sum{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:600;display:none;box-shadow:0 10px 24px -12px rgba(91,108,255,.8)}
-.sum.show{display:block;animation:pop .4s ease}
-.ba{margin:0 0 16px;overflow:hidden}
-.ba h3{margin:0;padding:9px 14px;font-size:14.5px;font-weight:800;background:var(--soft);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ba h3 small{font-weight:600;color:var(--muted);font-size:12px}
-.ba .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.ba .col{padding:10px 14px}
-.ba .col+.col{border-left:1px solid var(--line)}
-.ba h4{margin:0 0 6px;font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.ba ul{list-style:none;margin:0;padding:0;font-size:14.5px}
-.ba li{display:flex;align-items:flex-start;gap:7px;padding:3px 0}
-.ba li .dot{margin-top:3px}
-.ba li .v{margin-left:auto;font-weight:800;white-space:nowrap}
-.ba li.done .v{color:#12A37F}
-.ba .eq{font-size:13px;color:var(--muted);padding:2px 0 0;margin:4px 0 0}
-.ba .prep{padding:9px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);margin:0}
-@media (max-width:440px){.ba .cols{grid-template-columns:minmax(0,1fr)}.ba .col+.col{border-left:0;border-top:1px solid var(--line)}}
-.legend{list-style:none;margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13.5px;color:var(--muted)}
-.legend li{display:flex;align-items:center;gap:8px}
-
-/* ---------- Controls ---------- */
-.controls{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;z-index:5}
-@media (min-width:980px){.controls{position:static;background:transparent;backdrop-filter:none;border:0;padding:16px 0 0;flex-wrap:wrap}.controls button:not(.next){flex:1 1 0}.controls .next{flex:1 1 100%;max-width:none}}
-@media (max-width:979px){.controls .next{order:0;flex-basis:auto}}
-.controls button{font-weight:700;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:transform .15s, box-shadow .2s}
-.controls button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(30,40,90,.45)}
-.controls .next{order:-1;flex-basis:100%;max-width:none;background:linear-gradient(135deg,var(--accent),#7A5CFF);color:#fff;border-color:transparent;flex:1;max-width:280px;box-shadow:0 10px 22px -10px rgba(91,108,255,.9)}
-.controls .play.on{background:#E9FBF6;border-color:#12A37F;color:#0B7A5E}
-.controls button:disabled{opacity:.45;cursor:default}
-.controls svg{width:16px;height:16px}
-@media (max-width:620px){.controls button .tx{display:none}.controls .next .tx{display:inline}}
-
-.lbl.pit:not(.on){min-width:24px;padding:3px 7px;border-radius:999px;font-size:12px}.lbl.pit:not(.on) b,.lbl.pit:not(.on) .cc,.lbl.pit:not(.on) .tag{display:none}.lbl.pit:not(.on) .no{display:block}
-.pits{list-style:none;margin:16px 0 0;padding:12px 14px;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;color:var(--muted)}
-.pits h4{grid-column:1/-1;margin:0 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
-.pits li{display:flex;gap:7px;align-items:flex-start;padding:3px 6px;border-radius:9px;transition:background .25s,color .25s}
-.pits li i{font-style:normal;font-weight:800;width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff}
-.pits li.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700}
-@media (max-width:440px){.pits{grid-template-columns:1fr}}
-@media (max-width:620px){.lbl{font-size:9.5px;max-width:96px;padding:2px 5px}.lbl b{font-size:9.5px}.lbl .cc{font-size:9px}.lbl .tag{font-size:8px}.phase .ph-name{font-size:11px}.chip{font-size:12px;padding:3px 9px 3px 5px}.counters{max-width:calc(100% - 140px)}}
-footer{max-width:1280px;margin:0 auto;padding:4px 20px 28px;color:var(--muted);font-size:12.5px}
-@media (max-width:979px){footer{padding-bottom:110px}}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
-
-/* ---------- v2: процестің сызбасы ---------- */
-.flowwrap{max-width:1280px;margin:12px auto 0;padding:0 20px}
-.flow{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
-.fn{flex:1 0 auto;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);text-align:left;transition:transform .25s,box-shadow .25s,background .3s,opacity .3s;opacity:.72}
-.fn:hover{transform:translateY(-2px);opacity:1}
-.fn .fi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex:none;background:var(--fc);box-shadow:0 6px 14px -6px var(--fc)}
-.fn b{display:block;font-size:13.5px;line-height:1.2;white-space:nowrap}
-.fn small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
-.fn.done{opacity:.95}
-.fn.done .fi::after{content:'✓';position:absolute}
-.fn.done .fi span{visibility:hidden}
-.fn .fi{position:relative}
-.fn.now{opacity:1;background:#fff;border-color:var(--fc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent),var(--shadow);transform:translateY(-2px)}
-.fa{align-self:center;color:#A8B2D6;font-weight:800;flex:none}
-@media (max-width:620px){.fn{padding:7px 9px;gap:7px}.fn .fi{width:30px;height:30px;font-size:11.5px;border-radius:10px}.fn b{font-size:12px}.fn small{font-size:10.5px}}
-
-/* ---------- v2: сахна әсерлері ---------- */
-.stage canvas{position:relative;z-index:1}
-.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite alternate}
-.blob.b1{width:340px;height:340px;left:-80px;top:-60px;background:#C9D2FF}
-.blob.b2{width:300px;height:300px;right:-60px;bottom:-80px;background:#BDEFE6;animation-delay:-6s}
-.blob.b3{width:220px;height:220px;left:45%;top:30%;background:#F7DDF3;animation-delay:-11s;opacity:.4}
-@keyframes drift{to{transform:translate(40px,30px) scale(1.12)}}
-.labels{z-index:2}
-.counters,.tools,.hint,.cap,.err{z-index:3}
-.cap{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:7px 12px 7px 7px;box-shadow:var(--shadow);backdrop-filter:blur(10px);font-size:13.5px;font-weight:700;animation:pop .35s ease}
-.cap .cn{flex:none;min-width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:12px;background:var(--pcol,var(--accent));padding:0 6px}
-.cap .ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hint{bottom:60px}
-.pop{position:absolute;transform:translate(-50%,-100%);pointer-events:none;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;color:#fff;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(30,40,90,.6);will-change:transform,opacity}
-.pop.nadh{background:var(--c-nadh)}.pop.fadh{background:var(--c-fadh)}.pop.atp{background:linear-gradient(135deg,#F2B632,#F59E0B);color:#3A2A00}.pop.co2{background:#7D89A8}.pop.c{background:linear-gradient(135deg,var(--accent),var(--accent2))}
-
-/* ---------- v2: молекула карточкасы ---------- */
-.mol{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#FFFFFF,#F4F6FF);border:1px solid var(--line)}
-.mol[hidden]{display:none}
-.mol .mn{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.mol .mt{font-weight:800;font-size:15px}
-.mdots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.mg{display:flex;gap:4px;padding:5px 7px;border-radius:999px;background:#E9EDFB}
-.ca{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#F1F3FA 55%,#C9CFE2 100%);border:1px solid #B9C1D9;position:relative;animation:pop .35s ease both}
-.ca.new{border-color:var(--accent);box-shadow:0 0 0 2px rgba(91,108,255,.3)}
-.ca.out{animation:fly 1.6s ease forwards;border-style:dashed}
-.ca.out::after{content:'CO₂';position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:#7D89A8}
-@keyframes fly{0%{opacity:1;transform:none}60%{opacity:.9;transform:translateY(-8px)}100%{opacity:.25;transform:translateY(-10px) scale(.8)}}
-
-/* ---------- v2: 38 АТФ диаграммасы ---------- */
-.atpc{display:flex;gap:16px;align-items:center;padding:14px;margin-top:18px}
-.atpc svg{width:128px;height:128px;flex:none}
-.atpc .seg{transition:fill .5s}
-.atpc .big{font-size:30px;font-weight:800;fill:var(--ink)}
-.atpc .small{font-size:10px;font-weight:700;fill:var(--muted)}
-.atpl{flex:1;display:grid;gap:8px;font-size:13.5px}
-.atpl h4{margin:0;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-.atpl .row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
-.atpl .row b{font-weight:800}
-.atpl .tr{grid-column:1/-1;height:6px;border-radius:6px;background:#E6EAF6;overflow:hidden}
-.atpl .tr i{display:block;height:100%;width:0;border-radius:6px;transition:width .6s}
-@media (max-width:620px){.intro p{display:none}header{padding-bottom:0}}
+.mstep{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(52vh - 62px);top:calc(52dvh - 62px);z-index:3;gap:3px;background:rgba(255,255,255,.85);padding:6px 8px;border-radius:999px;box-shadow:var(--sh)}
+.mstep i{width:6px;height:6px;border-radius:50%;background:#D5DAE3;transition:background .3s,transform .3s}
+.mstep i.done{background:var(--nc)}
+.mstep i.now{background:var(--nc);transform:scale(1.6)}
+@media (min-width:981px){.wrap-m{display:contents}}
+.mhud{display:none}
+.tkeys{display:none}
+@media (max-width:980px){
+  .top.scrolled{left:0;right:0;top:0;padding:10px 10px 14px;background:linear-gradient(180deg,rgba(251,246,240,.97) 70%,rgba(251,246,240,0))}
+  .mhud{display:flex;position:fixed;left:50%;transform:translateX(-50%);top:62px;z-index:3;gap:5px;max-width:calc(100% - 20px)}
+  .mhud span{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid var(--stroke);border-radius:999px;padding:4px 9px 4px 5px;font-size:12px;font-weight:700;color:var(--muted);box-shadow:0 6px 14px -10px rgba(20,33,58,.5)}
+  .mhud span.tot{background:#FFF5D6;border-color:#F5D27A}
+  .mhud i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--oc) 50%,color-mix(in srgb,var(--oc) 70%,black) 100%)}
+  .mhud b{color:var(--ink);font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:13px}
+  .lb.minor{display:none!important}
+  .lb{font-size:10px;padding:2px 7px}.lb small{font-size:9px}
+  .lb.st{width:22px;height:22px;font-size:11px}
+  .lb.st.on{padding:4px 9px;font-size:11px;max-width:170px;white-space:normal}
+  .pop{font-size:11.5px;padding:4px 9px}
+  .tkeys{display:block}.dkeys{display:none}
+  .ovc{padding:26px 20px 22px;border-radius:26px}
+  .ovc p{font-size:14.5px}
+  .brk{flex-wrap:nowrap;gap:6px}.brk div{min-width:0;flex:1;padding:8px 6px}.brk b{font-size:20px}.brk span{font-size:10.5px}
+  .total{font-size:78px}
+  .cta{padding:14px 22px}
+  .cta.alt{margin:10px 0 0}
+  .dock{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));bottom:max(10px,env(safe-area-inset-bottom,0px) - 8px)}
+  .story{touch-action:pan-y}
+  .face{min-height:0}
+  .stat b{font-size:17px}
+  .splash b{font-size:30px}
+  .splash{place-items:start center;padding-top:calc(26dvh - 40px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header>
+<div id="scene"><canvas id="cv" tabindex="-1" aria-label="Митохондрияның 3D моделі: цитоплазмадағы гликолиз, 8 бекеттен тұратын Кребс сақинасы, электрондық-тасымалдау тізбегі және АТФ батареясы"></canvas></div>
+<div id="labels"></div>
+<div class="mstep" id="mstep" aria-hidden="true"></div>
+<div class="mhud" aria-hidden="true"><span><i style="--oc:#94A3B8"></i><b id="mCO2">0</b></span><span><i style="--oc:#3B82F6"></i><b id="mNADH">0</b></span><span><i style="--oc:#A855F7"></i><b id="mFADH">0</b></span><span><i style="--oc:#F5B82E"></i><b id="mATP">0</b></span><span class="tot"><i style="--oc:#F5B82E"></i><b id="mAll">0</b>/38</span></div>
+
+<header class="top">
   <div class="brand">
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#fff" stroke-width="3.2" stroke-dasharray="52 11" stroke-linecap="round"/><circle cx="16" cy="6" r="3.4" fill="#FFD35C"/></svg>
-    </div>
-    <div>
-      <div class="kicker">Биология · интерактивті 3D</div>
-      <h1>Кребс шеңбері: <span>38 АТФ</span></h1>
-    </div>
+    <i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M5 12c1.5-3 3 3 4.5 0s3 3 4.5 0 3 3 4.5 0"/></svg></i>
+    <div><b class="f-head">Митохондрияға саяхат</b><span>Кребс циклі · 38 АТФ</span></div>
   </div>
-  <button class="helpbtn" id="helpBtn" type="button" aria-expanded="false" aria-controls="howto">Қалай қолдану керек?</button>
+  <nav class="phases" aria-label="Кезеңдер"><div class="seg" id="seg">
+    <button type="button" data-jump="0" style="--pc:var(--ph0)"><i>1</i>Гликолиз және дайындық<span class="pg"><em></em></span></button>
+    <button type="button" data-jump="3" style="--pc:var(--ph1)"><i>2</i>Кребс циклі<span class="pg"><em></em></span></button>
+    <button type="button" data-jump="20" style="--pc:var(--ph2)"><i>3</i>Тізбек → 38 АТФ<span class="pg"><em></em></span></button>
+  </div></nav>
+  <div class="tbtns">
+    <button class="ib on" id="camBtn" type="button" title="Кинематикалық камера (C)" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="3"/></svg></button>
+    <button class="ib" id="viewBtn" type="button" title="Көріністі қалпына келтіру (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button class="ib" id="helpBtn" type="button" title="Анықтама (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg></button>
+    <button class="ib" id="fsBtn" type="button" title="Толық экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
 </header>
-<div class="intro">
-  <p>Глюкоза пирожүзім қышқылы арқылы Кребске дайындалады (сол жақтағы табақшалар), сосын Кребс циклі оқулықтағы 100-сурет бойынша жүреді: көміртек құмалақтары шеңбер бойымен отаудан отауға жүріп, өнімдер қазанға түседі. Соңында электрондық-тасымалдау тізбегінде АТФ-ті санап, 38 АТФ-ке жетеміз.</p>
-  <div class="howto" id="howto">
-    <ul>
-      <li><b>«Келесі қадам»</b> немесе <kbd>→</kbd> басып, процесті қадаммен жүргізіңіз; <kbd>←</kbd> — артқа, <kbd>Бос орын</kbd> — автоматты ойнату.</li>
-      <li>Жоғарыдағы жолақтағы кез келген нүктені басып, сол қадамға бірден өтуге болады.</li>
-      <li>Модельді тышқанмен/саусақпен бұрыңыз, дөңгелекпен немесе екі саусақпен үлкейтіңіз.</li>
-      <li><b>Камера</b> батырмасы қосулы болса, камера әр кезеңде қажет жерге өзі бұрылады.</li>
-      <li>Әр қадамда сұрақ бар: алдымен өзіңіз ойланып, сосын «Жауабын көрсету» басыңыз.</li>
-    </ul>
+
+<div class="wrap-m">
+<aside class="story" id="story" aria-live="polite">
+  <div class="story-in">
+    <div id="storyBody" class="anim">
+      <div class="kick"><span class="stepno" id="stepNo">00<small>/24</small></span><span class="tag" id="round">Бастау</span></div>
+      <h2 id="title"></h2>
+      <div class="molbox" id="mol">
+        <svg class="ringmap" id="ringmap" viewBox="0 0 64 64" aria-hidden="true"></svg>
+        <div><div class="mt" id="molK">Молекула</div><div class="mn" id="molT"></div><div class="atoms" id="molD"></div></div>
+      </div>
+      <p class="w" id="what"></p>
+      <div class="flip" id="flip">
+        <div class="flip-in">
+          <div class="face front"><span class="qh">Ойланып көр</span><span class="qt" id="q"></span><button class="qb" id="reveal" type="button">Жауабын көру ↻</button></div>
+          <div class="face backf" aria-hidden="true"><span class="qh">Жауабы</span><span class="qt" id="ans"></span><button class="qb" id="hideAns" type="button" tabindex="-1">Сұраққа қайту ↺</button></div>
+        </div>
+      </div>
+      <div class="sum" id="sum"></div>
+    </div>
   </div>
+</aside>
+
+<aside class="hud" aria-live="polite">
+  <div class="card">
+    <h4>Кребс циклінің өнімдері</h4>
+    <div class="stats">
+      <div class="stat"><i class="orb" style="--oc:#94A3B8"></i><div><b id="nCO2">0</b><span>CO₂</span></div></div>
+      <div class="stat"><i class="orb" style="--oc:#3B82F6"></i><div><b id="nNADH">0</b><span>НАД·Н₂</span></div></div>
+      <div class="stat"><i class="orb" style="--oc:#A855F7"></i><div><b id="nFADH">0</b><span>ФАД·Н₂</span></div></div>
+      <div class="stat"><i class="orb" style="--oc:#F5B82E"></i><div><b id="nATP">0</b><span>АТФ</span></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h4>АТФ батареясы <span id="nAllTxt">0 / 38</span></h4>
+    <div class="atpwrap">
+      <svg viewBox="0 0 120 120" id="atpRing" role="img" aria-label="Барлық АТФ"></svg>
+      <div class="src">
+        <div><div class="r"><span>Гликолиз</span><b id="aG">0/2</b></div><div class="tr"><i id="tG" style="background:var(--ph0)"></i></div></div>
+        <div><div class="r"><span>Кребс</span><b id="aK">0/2</b></div><div class="tr"><i id="tK" style="background:var(--ph1)"></i></div></div>
+        <div><div class="r"><span>Тізбек</span><b id="aE">0/34</b></div><div class="tr"><i id="tE" style="background:var(--ph2)"></i></div></div>
+      </div>
+    </div>
+    <span id="nAll" hidden>0</span>
+  </div>
+  <details class="card ba" id="baBox" open>
+    <summary><h4>Кребс циклі: бұрын → кейін</h4></summary>
+    <div class="sub">Циклге кіреді</div>
+    <ul>
+      <li id="baAc"><i class="orb" style="--oc:#E9E2D6"></i>Ацетил-КоА (2C)<span class="v"></span></li>
+      <li id="baOa"><i class="orb" style="--oc:#E9E2D6"></i>Қымыздықсірке қышқылы (4C)<span class="v"></span></li>
+    </ul>
+    <p class="eq">(2C) + (4C) = (6C) лимон қышқылы</p>
+    <div class="sub">Түзіледі (2 айналым)</div>
+    <p class="eq" id="baWait">Цикл соңында көрсетіледі. Құмалақтардың қазанға түсуін бақылаңыз.</p>
+    <ul id="baAfter" hidden>
+      <li id="baCO2"><i class="orb" style="--oc:#94A3B8"></i>CO₂<span class="v"></span></li>
+      <li id="baNADH"><i class="orb" style="--oc:#3B82F6"></i>НАД·Н₂<span class="v"></span></li>
+      <li id="baFADH"><i class="orb" style="--oc:#A855F7"></i>ФАД·Н₂<span class="v"></span></li>
+      <li id="baATP"><i class="orb" style="--oc:#F5B82E"></i>АТФ<span class="v"></span></li>
+      <li id="baBack"><i class="orb" style="--oc:#E9E2D6"></i>Қымыздықсірке қышқылы қайта түзіледі<span class="v"></span></li>
+    </ul>
+    <p class="prep" id="baPrep"></p>
+  </details>
+</aside>
 </div>
 
-<nav class="phases" aria-label="Кезеңдер">
-  <div class="track" id="track">
-    <div class="phase" data-ph="prep"><button class="ph-name" data-jump="0" type="button"><i style="background:var(--ph-prep)"></i>1. Дайындық</button><div class="dots"></div></div>
-    <div class="phase" data-ph="krebs"><button class="ph-name" data-jump="3" type="button"><i style="background:var(--ph-krebs)"></i>2. Кребс циклі (2 айналым)</button><div class="dots"></div></div>
-    <div class="phase" data-ph="etc"><button class="ph-name" data-jump="20" type="button"><i style="background:var(--ph-etc)"></i>3. Тізбек → 38 АТФ</button><div class="dots"></div></div>
+<nav class="dock" aria-label="Қадамдар">
+  <div class="ctl">
+    <button class="cb" id="reset" type="button" title="Басынан (Home)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button class="cb" id="back" type="button" title="Артқа (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="cb play" id="play" type="button" title="Автоматты ойнату (бос орын)"><svg id="playIco" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></button>
+    <button class="next" id="next" type="button" title="Келесі (→)"><span id="nextTx">Келесі қадам</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div class="tl" id="tl" role="slider" aria-label="Қадамды таңдау" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" tabindex="0">
+    <div class="line"></div><div class="fill" id="tlFill"></div><div class="tip" id="tip"></div>
   </div>
 </nav>
 
-<div class="flowwrap"><div class="flow" id="flow" aria-label="Процестің сызбасы">
-  <button class="fn" type="button" data-jump="0" style="--fc:#F59E7A"><span class="fi"><span>6C</span></span><span><b>Глюкоза</b><small>цитоплазма</small></span></button><span class="fa">›</span>
-  <button class="fn" type="button" data-jump="1" style="--fc:#F2885F"><span class="fi"><span>3C</span></span><span><b>2 пирожүзім қышқылы</b><small>гликолиз · +2 АТФ</small></span></button><span class="fa">›</span>
-  <button class="fn" type="button" data-jump="2" style="--fc:#E9748F"><span class="fi"><span>2C</span></span><span><b>2 ацетил-КоА</b><small>митохондрияға өту</small></span></button><span class="fa">›</span>
-  <button class="fn" type="button" data-jump="3" style="--fc:#5B6CFF"><span class="fi"><span>⟳</span></span><span><b>Кребс циклі</b><small>матрикс · 2 айналым</small></span></button><span class="fa">›</span>
-  <button class="fn" type="button" data-jump="20" style="--fc:#22B8CF"><span class="fi"><span>e⁻</span></span><span><b>Тасымалдау тізбегі</b><small>ішкі мембрана · +34</small></span></button><span class="fa">›</span>
-  <button class="fn" type="button" data-jump="24" style="--fc:#F2B632"><span class="fi"><span>38</span></span><span><b>38 АТФ</b><small>қорытынды</small></span></button>
-</div></div>
-<main class="layout">
-  <div class="stage" id="stage">
-    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-    <canvas id="cv" aria-label="Кребс циклінің 3D моделі: Кребске дайындықтың 3 табақшасы, шеңбер бойымен орналасқан 8 отау, 2 қазан, электрондық-тасымалдау тізбегі және АТФ қоймасы"></canvas>
-    <div class="labels" id="labels"></div>
-    <div class="counters" aria-live="polite">
-      <span class="chip"><span class="dot" style="background:#B9C1D6"></span>CO₂: <b id="nCO2">0</b></span>
-      <span class="chip"><span class="dot" style="background:var(--c-nadh)"></span>НАД·Н₂: <b id="nNADH">0</b></span>
-      <span class="chip"><span class="dot" style="background:var(--c-fadh)"></span>ФАД·Н₂: <b id="nFADH">0</b></span>
-      <span class="chip"><span class="dot" style="background:var(--c-atp)"></span>АТФ: <b id="nATP">0</b></span>
-      <span class="chip total"><span class="dot" style="background:var(--c-atp)"></span>Барлық АТФ: <b id="nAll">0</b></span>
-    </div>
-    <div class="tools">
-      <button class="tool on" id="camBtn" type="button" title="Камера кезеңге өзі бұрылсын" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-      <button class="tool" id="viewBtn" type="button" title="Көріністі қалпына келтіру"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
-      <button class="tool" id="fsBtn" type="button" title="Толық экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    </div>
-    <p class="hint" id="hint">Бұру үшін жылжытыңыз · үлкейту үшін дөңгелек / екі саусақ</p>
-    <div class="cap" id="cap"><span class="cn" id="capN">0</span><span class="ct" id="capT"></span></div>
-    <div class="err" id="err">3D модель бұл құрылғыда ашылмады. Браузерді жаңартып, қайта көріңіз.</div>
-  </div>
+<div class="splash" id="splash" aria-hidden="true"><div><small id="splK"></small><b id="splT"></b></div></div>
 
-  <section class="panel" aria-live="polite">
-    <div class="meta"><span id="stepNo">Бастау</span><span class="round" id="round">1-айналым</span></div>
-    <div class="bar"><i id="bar"></i></div>
-    <h2 id="title"></h2>
-    <div class="mol" id="mol"><div><div class="mn">Молекула</div><div class="mt" id="molT"></div></div><div class="mdots" id="molD"></div></div>
-    <p class="what" id="what"></p>
-    <div class="qa">
-      <p class="qh">Ойланып көр</p>
-      <p class="q" id="q"></p>
-      <button class="reveal" id="reveal" type="button">Жауабын көрсету</button>
-      <p class="ans" id="ans"></p>
+<div class="ov" id="intro">
+  <div class="ovc">
+    <span class="eyebrow">Биология · интерактивті 3D</span>
+    <h1>Бір глюкозадан<br><em>38 АТФ</em> қалай шығады?</h1>
+    <p>Митохондрияның ішіне кіріп, көміртек атомдарын қадамма-қадам бақылаймыз: гликолиз, Кребс циклінің екі айналымы және электрондық-тасымалдау тізбегі.</p>
+    <div class="chips">
+      <span><i style="--c:#E9E2D6;border:1px solid #CDBFAE"></i>Көміртек</span>
+      <span><i style="--c:var(--nadh)"></i>НАД·Н₂</span>
+      <span><i style="--c:var(--fadh)"></i>ФАД·Н₂</span>
+      <span><i style="--c:var(--gold)"></i>АТФ</span>
+      <span><i style="--c:var(--co2)"></i>CO₂</span>
     </div>
-    <p class="sum" id="sum"></p>
-    <nav class="controls">
-      <button id="back" type="button" title="Артқа (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span class="tx">Артқа</span></button>
-      <button id="play" class="play" type="button" title="Автоматты ойнату (бос орын)"><svg id="playIco" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg><span class="tx" id="playTx">Ойнату</span></button>
-      <button id="next" class="next" type="button" title="Келесі (→)"><span class="tx" id="nextTx">Келесі қадам</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-      <button id="reset" type="button" title="Басынан"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span class="tx">Басынан</span></button>
-    </nav>
-    <div class="atpc card" aria-label="38 АТФ есебі">
-      <svg viewBox="0 0 120 120" id="atpRing" role="img" aria-label="АТФ шеңбер-диаграммасы"></svg>
-      <div class="atpl">
-        <h4>38 АТФ қайдан келеді?</h4>
-        <div class="row"><span>Гликолиз</span><b id="aG">0 / 2</b><div class="tr"><i id="tG" style="background:#F59E7A"></i></div></div>
-        <div class="row"><span>Кребс циклі</span><b id="aK">0 / 2</b><div class="tr"><i id="tK" style="background:#5B6CFF"></i></div></div>
-        <div class="row"><span>Тасымалдау тізбегі</span><b id="aE">0 / 34</b><div class="tr"><i id="tE" style="background:#22B8CF"></i></div></div>
-      </div>
+    <button class="cta" id="startBtn" type="button">Саяхатты бастау <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="keys tkeys">Сахнаны бір саусақпен бұрыңыз, екі саусақпен үлкейтіңіз · мәтінді солға-оңға сипап, қадам ауыстырыңыз</div>
+    <div class="keys dkeys"><kbd>←</kbd> <kbd>→</kbd> қадамдар · <kbd>Бос орын</kbd> ойнату · модельді тышқанмен немесе саусақпен бұрыңыз</div>
+  </div>
+</div>
+
+<div class="ov hide" id="finale">
+  <div class="ovc">
+    <span class="eyebrow" style="color:#B45309;background:#FEF3C7">Қорытынды</span>
+    <div class="total" id="finN">0</div>
+    <h1 style="margin-top:0">АТФ бір глюкозадан</h1>
+    <div class="brk">
+      <div style="--c:var(--ph0)"><b>2</b><span>гликолиз</span></div>
+      <div style="--c:var(--ph1)"><b>2</b><span>Кребс циклі</span></div>
+      <div style="--c:var(--ph2)"><b>34</b><span>тізбек (6+6+18+4)</span></div>
     </div>
-    <div class="ba card" aria-live="polite" style="margin-top:18px">
-      <h3>Кребс циклі: бұрын → кейін <small>2 айналым</small></h3>
-      <div class="cols">
-        <div class="col">
-          <h4>Бұрын (циклге кіреді)</h4>
-          <ul>
-            <li id="baAc"><span class="dot" style="background:var(--c-carbon)"></span>Ацетил-КоА (2C)<span class="v"></span></li>
-            <li id="baOa"><span class="dot" style="background:var(--c-carbon)"></span>Қымыздықсірке қышқылы (4C)<span class="v"></span></li>
-          </ul>
-          <p class="eq">(2C) + (4C) = (6C) лимон қышқылы</p>
-        </div>
-        <div class="col">
-          <h4>Кейін (түзіледі)</h4>
-          <p class="eq" id="baWait">Цикл соңында көрсетіледі. Құмалақтардың қазанға түсуін бақылаңыз.</p>
-          <ul id="baAfter" hidden>
-            <li id="baCO2"><span class="dot" style="background:#B9C1D6"></span>CO₂<span class="v"></span></li>
-            <li id="baNADH"><span class="dot" style="background:var(--c-nadh)"></span>НАД·Н₂<span class="v"></span></li>
-            <li id="baFADH"><span class="dot" style="background:var(--c-fadh)"></span>ФАД·Н₂<span class="v"></span></li>
-            <li id="baATP"><span class="dot" style="background:var(--c-atp)"></span>АТФ<span class="v"></span></li>
-            <li id="baBack"><span class="dot" style="background:var(--c-carbon)"></span>Қымыздықсірке қышқылы қайта қалпына келеді<span class="v"></span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="prep" id="baPrep"></p>
-    </div>
-    <ul class="pits card" id="pitList" aria-label="Шеңбердегі 8 отау"></ul>
-    <ul class="legend">
-      <li><span class="dot" style="background:var(--c-carbon)"></span>Көміртек атомы</li>
-      <li><span class="dot" style="background:var(--c-nadh)"></span>НАД·Н₂</li>
-      <li><span class="dot" style="background:var(--c-fadh)"></span>ФАД·Н₂</li>
-      <li><span class="dot" style="background:var(--c-atp)"></span>АТФ</li>
-    </ul>
-  </section>
-</main>
-<footer>Оқу моделі: жасушалық тыныс алу — гликолиз, Кребс циклі, электрондық-тасымалдау тізбегі. C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ.</footer>
+    <div class="eqn">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ</div>
+    <button class="cta" id="finClose" type="button">Модельді қарау</button><button class="cta alt" id="finAgain" type="button">Қайта бастау</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="err" id="err">3D модель бұл құрылғыда ашылмады. Браузерді жаңартып, қайта көріңіз.</div>
 
 <script>
-window.addEventListener('error',function(e){ var el=document.getElementById('err'); if(!el) return; el.style.display='flex'; el.textContent='Қате: '+(e.message||'белгісіз')+' (жол '+(e.lineno||'?')+'). Осы жазудың скриншотын жіберіңіз.'; });
+window.addEventListener('error',function(e){ var el=document.getElementById('err'); if(!el) return; el.style.display='grid'; el.textContent='Қате: '+(e.message||'белгісіз')+' (жол '+(e.lineno||'?')+'). Осы жазудың скриншотын жіберіңіз.'; });
 </script>
 <script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <script>
 (function(){
+'use strict';
+/* =========================================================
+   1. ОҚУ МАЗМҰНЫ (бастапқы сайттан өзгеріссіз)
+   ========================================================= */
 const PITS = [
   'Қымыздықсірке қышқылы','Лимон қышқылы','Молекуланың қайта құрылуы','Молекула 2Н береді',
   'CO₂ түрінде 1 атом көміртек береді','2Н және CO₂ үзіледі','АТФ түзіледі','ФАД 2Н қосып алады'
@@ -379,36 +432,33 @@ const STEPS = {
   8:{t:'Үзіледі тағы Н⁺',w:'Тағы 2 сутек атомы үзіледі, НАД⁺ оларды алып, НАД·Н+Н⁺ болады. Бұл төртінші сутек жұбы. Қымыздықсірке қышқылы (4 атом көміртек) қайта түзіліп, ацетил-КоА-ның жаңа молекуласын күтеді.',q:'Неге бұл процесс «цикл» деп аталады?',a:'Тізбек соңында қымыздықсірке қышқылы қайта түзіліп, ацетил-КоА-ның жаңа молекуласымен реакцияға түсуге қабілетті болады. Сондықтан цикл қайталанады.'}
 };
 const PREP = [
-  {t:'Глюкоза',w:'Тамақтан келген глюкоза C₆H₁₂O₆ — 6 атом көміртек (сол жақтағы ортаңғы табақшада 6 ақ құмалақ). Шеңбердегі «Бастау» отауында қымыздықсірке қышқылы (4 атом көміртек) Кребс циклін күтіп тұр.',q:'Глюкозада неше атом көміртек бар?',a:'6 атом көміртек: C₆H₁₂O₆.'},
-  {t:'Гликолиз: 2 пирожүзім қышқылы',w:'Цитоплазмада глюкоза екіге бөлінеді: екі пирожүзім қышқылы (ПЖҚ), әрқайсысы 3 атом көміртек (С-С-С). Бұған оттек керек емес. АТФ есебі: 2 АТФ жұмсалады, 4 АТФ түзіледі, таза пайда 4 − 2 = 2 АТФ (алдыңғы жақтағы АТФ қоймасына түсті). Сонымен қатар 2 НАД·Н₂ түзіледі (артқы науада).',q:'Гликолизде 4 АТФ түзілсе, неге таза пайда 2 АТФ?',a:'Глюкозаны ыдыратуды бастау үшін алдымен 2 АТФ жұмсалады: 4 − 2 = 2 АТФ.'},
+  {t:'Глюкоза',w:'Тамақтан келген глюкоза C₆H₁₂O₆ — 6 атом көміртек (цитоплазмадағы ортаңғы алаңда 6 ақ құмалақ). Митохондрия ішіндегі сақинаның «Бастау» бекетінде қымыздықсірке қышқылы (4 атом көміртек) Кребс циклін күтіп тұр.',q:'Глюкозада неше атом көміртек бар?',a:'6 атом көміртек: C₆H₁₂O₆.'},
+  {t:'Гликолиз: 2 пирожүзім қышқылы',w:'Цитоплазмада глюкоза екіге бөлінеді: екі пирожүзім қышқылы (ПЖҚ), әрқайсысы 3 атом көміртек (С-С-С). Бұған оттек керек емес. АТФ есебі: 2 АТФ жұмсалады, 4 АТФ түзіледі, таза пайда 4 − 2 = 2 АТФ (АТФ батареясына түсті). Сонымен қатар 2 НАД·Н₂ түзіледі.',q:'Гликолизде 4 АТФ түзілсе, неге таза пайда 2 АТФ?',a:'Глюкозаны ыдыратуды бастау үшін алдымен 2 АТФ жұмсалады: 4 − 2 = 2 АТФ.'},
   {t:'Кребске дайындық: ПЖҚ → ацетил-КоА',w:'Оттек бар болса, ПЖҚ митохондрияға өтеді. Әр ПЖҚ-дан 1 атом көміртек CO₂ болып бөлінеді, НАД⁺ сутекті алып, НАД·Н₂ болады. Қалған С-С — ацетил-КоА (белсендірілген сірке қышқылы). Барлығы: 2 CO₂, 2 НАД·Н₂, 2 ацетил-КоА.',q:'3 көміртекті ПЖҚ-дан неге 2 көміртекті ацетил-КоА қалды?',a:'Бір атом көміртек CO₂ болып бөлініп шықты.'}
 ];
 const ESTEPS = [
-  {t:'Тізбек: гликолиздің 2 НАД·Н₂-і → 6 АТФ',w:'Сутекті тасымалдаушылар митохондрияның ішкі мембранасындағы электрондық-тасымалдау тізбегіне келеді (алдыңғы жақтағы ұзын тақта). Ереже: 1 НАД·Н₂ → 3 АТФ. Гликолизден келген 2 НАД·Н₂: 2 × 3 = 6 АТФ.',q:'1 НАД·Н₂ 3 АТФ берсе, 2 НАД·Н₂ неше АТФ береді?',a:'2 × 3 = 6 АТФ. Қоймада: 2 + 6 = 8 АТФ.'},
-  {t:'Тізбек: дайындықтың 2 НАД·Н₂-і → 6 АТФ',w:'ПЖҚ ацетил-КоА-ға айналғанда түзілген 2 НАД·Н₂ науадан тізбекке өтеді: 2 × 3 = 6 АТФ.',q:'Қоймада қазір неше АТФ бар?',a:'2 (гликолиз) + 6 + 6 = 14 АТФ.'},
+  {t:'Тізбек: гликолиздің 2 НАД·Н₂-і → 6 АТФ',w:'Сутекті тасымалдаушылар митохондрияның ішкі мембранасындағы электрондық-тасымалдау тізбегіне келеді. Ереже: 1 НАД·Н₂ → 3 АТФ. Гликолизден келген 2 НАД·Н₂: 2 × 3 = 6 АТФ.',q:'1 НАД·Н₂ 3 АТФ берсе, 2 НАД·Н₂ неше АТФ береді?',a:'2 × 3 = 6 АТФ. Батареяда: 2 + 6 = 8 АТФ.'},
+  {t:'Тізбек: дайындықтың 2 НАД·Н₂-і → 6 АТФ',w:'ПЖҚ ацетил-КоА-ға айналғанда түзілген 2 НАД·Н₂ мембрана қақпасынан тізбекке өтеді: 2 × 3 = 6 АТФ.',q:'Батареяда қазір неше АТФ бар?',a:'2 (гликолиз) + 6 + 6 = 14 АТФ.'},
   {t:'Тізбек: Кребс циклінің 6 НАД·Н₂-і → 18 АТФ',w:'Энергия қазанындағы 6 НАД·Н₂ тізбекке өтеді: 6 × 3 = 18 АТФ. Бұл — ең көп АТФ беретін бөлік.',q:'Неге Кребс циклі жасушалық тыныс алудың «орталық буыны» деп аталады?',a:'Ең көп АТФ (18) Кребс циклінде түзілген НАД·Н₂-ден алынады.'},
   {t:'Тізбек: 2 ФАД·Н₂ → 4 АТФ',w:'ФАД·Н₂ тізбекке ортасынан кіреді, сондықтан азырақ береді. Ереже: 1 ФАД·Н₂ → 2 АТФ. 2 × 2 = 4 АТФ. Тізбекте 12 жұп сутек жиналды (10 НАД·Н₂ + 2 ФАД·Н₂). Тізбектің соңында сутек оттекпен қосылып, су түзеді: 12H₂ + 6O₂ → 12H₂O + 34 АТФ.',q:'Электрондық-тасымалдау тізбегі барлығы неше АТФ берді?',a:'6 + 6 + 18 + 4 = 34 АТФ.'},
-  {t:'Жалпы есеп: 38 АТФ',w:'Кребс циклінің 2 АТФ-і де энергия қазанынан қоймаға түсті. Енді қоймадағы құмалақтарды санаймыз: гликолиз 2 + Кребс циклі 2 + электрондық-тасымалдау тізбегі 34 = 38 АТФ. Бір глюкоза молекуласынан 38 АТФ түзіледі.',q:'Оттек болмаса, бір глюкозадан неше АТФ алынар еді? Неге?',a:'Тек 2 АТФ (гликолиз). Оттек болмаса, Кребс циклі мен электрондық-тасымалдау тізбегі жүрмейді: 38-дің орнына 2 АТФ, яғни 19 есе аз.'}
+  {t:'Жалпы есеп: 38 АТФ',w:'Кребс циклінің 2 АТФ-і де энергия қазанынан батареяға түсті. Енді батареядағы құмалақтарды санаймыз: гликолиз 2 + Кребс циклі 2 + электрондық-тасымалдау тізбегі 34 = 38 АТФ. Бір глюкоза молекуласынан 38 АТФ түзіледі.',q:'Оттек болмаса, бір глюкозадан неше АТФ алынар еді? Неге?',a:'Тек 2 АТФ (гликолиз). Оттек болмаса, Кребс циклі мен электрондық-тасымалдау тізбегі жүрмейді: 38-дің орнына 2 АТФ, яғни 19 есе аз.'}
 ];
-const K0 = PREP.length;
-const KEND = K0 + 16;
-const TOTAL = KEND + ESTEPS.length;
+const K0 = PREP.length, KEND = K0 + 16, TOTAL = KEND + ESTEPS.length;
 const GROUPS = [2,2,6,6,18,4];
 
+/* =========================================================
+   2. ҚҰМАЛАҚТАР ЖӘНЕ ҚАДАМ КҮЙЛЕРІ (бастапқы логика)
+   ========================================================= */
 const stones = [];
 for(let i=0;i<4;i++) stones.push({id:'c'+i, type:'carbon'});
 for(let i=0;i<6;i++) stones.push({id:'g'+i, type:'carbon'});
 stones.push({id:'p0', type:'nadh', spawn:{where:'pa',slot:0}});
 stones.push({id:'p1', type:'nadh', spawn:{where:'pb',slot:0}});
 const tokenPlan = [];
-for(let r=0;r<2;r++){
-  const b=r*8;
-  tokenPlan.push({step:b+3,type:'nadh',pit:3});
-  tokenPlan.push({step:b+5,type:'nadh',pit:5});
-  tokenPlan.push({step:b+6,type:'atp',pit:6});
-  tokenPlan.push({step:b+7,type:'fadh',pit:7});
-  tokenPlan.push({step:b+8,type:'nadh',pit:0});
-}
+for(let r=0;r<2;r++){ const b=r*8;
+  tokenPlan.push({step:b+3,type:'nadh',pit:3}); tokenPlan.push({step:b+5,type:'nadh',pit:5});
+  tokenPlan.push({step:b+6,type:'atp',pit:6});  tokenPlan.push({step:b+7,type:'fadh',pit:7});
+  tokenPlan.push({step:b+8,type:'nadh',pit:0}); }
 tokenPlan.forEach((t,i)=>stones.push({id:'t'+i, type:t.type, step:t.step, pit:t.pit}));
 stones.push({id:'gN0', type:'nadh', spawn:{where:'glu',slot:1}});
 stones.push({id:'gN1', type:'nadh', spawn:{where:'glu',slot:4}});
@@ -419,7 +469,8 @@ let eIdx=0;
 ETC_GROUPS.forEach(g=>{ for(let j=0;j<g.n;j++){ stones.push({id:'e'+eIdx, type:'atp', spawn:{where:'etc',slot:g.c0+Math.floor(j/g.per)}}); eIdx++; } });
 const idsOf=(type)=>tokenPlan.map((t,i)=>t.type===type?'t'+i:null).filter(Boolean);
 const KREBS_NADH=idsOf('nadh'), KREBS_FADH=idsOf('fadh'), KREBS_ATP=idsOf('atp');
-function typeOf(id){ const s=stones.find(x=>x.id===id); return s?s.type:null; }
+const TYPE={}; stones.forEach(s=>TYPE[s.id]=s.type);
+const typeOf=id=>TYPE[id]||null;
 
 function computeStates(){
   const states=[];
@@ -433,10 +484,8 @@ function computeStates(){
     put(s,energy,'energy'); put(s,prep,'prep'); put(s,gtray,'gtray'); put(s,etc,'etc'); put(s,store,'store');
     stones.forEach(st=>{ if(!s[st.id]) s[st.id]={where:'hidden',pit:st.pit||0}; });
     s._pit=active; s._counts={co2:co2.length,
-      nadh:energy.filter(id=>typeOf(id)==='nadh').length,
-      fadh:energy.filter(id=>typeOf(id)==='fadh').length,
-      atp:energy.filter(id=>typeOf(id)==='atp').length,
-      all:store.filter(Boolean).length};
+      nadh:energy.filter(id=>typeOf(id)==='nadh').length, fadh:energy.filter(id=>typeOf(id)==='fadh').length,
+      atp:energy.filter(id=>typeOf(id)==='atp').length, all:store.filter(Boolean).length};
     return s;
   };
   states.push(snap(-1));
@@ -468,428 +517,461 @@ function computeStates(){
   return states;
 }
 const STATES = computeStates();
-const PIT_CSS=['#6F82FF','#4FB3EA','#3EC7B2','#6CC77B','#F2B23F','#F4876A','#EE79AE','#9F7DF0'];
-(function(){ const ul=document.getElementById('pitList'); ul.innerHTML='<h4>Шеңбердегі отаулар (бағыт: 1 → 8)</h4>'+PITS.map((n,i)=>'<li><i style="background:'+PIT_CSS[i]+'">'+(i+1)+'</i><span>'+n+(i===0?' (Бастау)':'')+'</span></li>').join(''); })();
+const stepInfo=n=>{ const o=n-K0, k=o<=0?0:((o-1)%8)+1; return o<0?PREP[n]:(n>KEND?ESTEPS[n-KEND-1]:STEPS[k]); };
+const phaseOf=n=>n<K0?0:(n<=KEND?1:2);
+const PH_COL=['#FF7A59','#14B8A6','#3B82F6'];
+const PH_NAME=['Гликолиз және дайындық','Кребс циклі','Электрондық-тасымалдау тізбегі'];
+const ST_COL=['#FF7A59','#FF9F43','#F5B82E','#84CC16','#14B8A6','#38BDF8','#6366F1','#A855F7'];
 
+/* =========================================================
+   3. 3D САХНА: митохондрия
+   ========================================================= */
 const $=id=>document.getElementById(id);
-let meshes=null, pitLabels=null, dishLabels=null, prepLabel=null, gtrayLabel=null, storeLabel=null, groupLabels=null, rims=[], halo=null, step=0, current=STATES[0], anims=[];
-const stage=$('stage'), cv=$('cv'), labelsEl=$('labels');
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const host=$('scene'), cv=$('cv'), labelsEl=$('labels');
 let three=!!window.THREE, renderer=null;
-if(three){ try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){ three=false; } }
-if(!three){ $('err').style.display='flex'; }
+if(three){ try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'}); }catch(e){ three=false; } }
+if(!three){ $('err').style.display='grid'; }
 
-let POP={},ghosts=[],pops=[];
-let scene,camera,labelEls=[],posFor,focusFor,camTo=null,autoCam=true,PIT_POS,target,ptrs=new Map(),placeCam,vaz=0,vpol=0;
-var az=0,pol=0.95,rad=13;
-const TOP=0.3;
-if(three){
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-renderer.outputEncoding=THREE.sRGBEncoding;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.0;
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene=new THREE.Scene();
-camera=new THREE.PerspectiveCamera(38,1,0.1,120);
-scene.add(new THREE.HemisphereLight(0xffffff,0x7F8FC9,0.5));
-const sun=new THREE.DirectionalLight(0xfff8f0,1.15);
-sun.position.set(-5,12,8); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=4; sun.shadow.bias=-0.0006;
-Object.assign(sun.shadow.camera,{left:-11,right:11,top:9,bottom:-9,near:1,far:40});
-scene.add(sun);
-const rimLight=new THREE.DirectionalLight(0xB9C6FF,0.35); rimLight.position.set(8,6,-8); scene.add(rimLight);
-
-// Тегіс көлеңке түсетін еден
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:0.18}));
-ground.rotation.x=-Math.PI/2; ground.position.y=-0.62; ground.receiveShadow=true; scene.add(ground);
-
-function slab(w,d,h,r,bevel){
-  const s=new THREE.Shape(), x=-w/2, y=-d/2;
-  s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+d-r); s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);
-  s.lineTo(x+r,y+d); s.quadraticCurveTo(x,y+d,x,y+d-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
-  const b=bevel==null?0.06:bevel;
-  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(0.01,h-2*b),bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:14});
-  g.rotateX(-Math.PI/2); g.translate(0,b-h/2+ (h-2*b)*0 ,0);
-  g.computeBoundingBox(); const bb=g.boundingBox; g.translate(0,-(bb.min.y+bb.max.y)/2,0);
-  return g;
-}
-const phys=(c,o)=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:0.45,metalness:0,clearcoat:0.6,clearcoatRoughness:0.25},o||{}));
-
-const boardMat=phys(0xEDF1FE,{roughness:0.55,clearcoat:0.35});
-const baseMat=phys(0x9DAEEC,{roughness:0.6,clearcoat:0.2});
-const board=new THREE.Mesh(slab(10.4,5.8,0.6,0.55),boardMat); board.receiveShadow=true; board.castShadow=true; scene.add(board);
-const base=new THREE.Mesh(slab(10.9,6.3,0.22,0.7,0.04),baseMat); base.position.y=-0.4; base.receiveShadow=true; scene.add(base);
-
-PIT_POS=[
-  [-3.6,-1.65],[-1.2,-1.65],[1.2,-1.65],[3.6,-1.65],
-  [3.6,1.65],[1.2,1.65],[-1.2,1.65],[-3.6,1.65]
-].map(([x,z])=>new THREE.Vector3(x,TOP,z));
-const PIT_COL=[0x6F82FF,0x4FB3EA,0x3EC7B2,0x6CC77B,0xF2B23F,0xF4876A,0xEE79AE,0x9F7DF0];
-const wellMat=phys(0xA9B8DE,{roughness:0.8,clearcoat:0});
-PIT_POS.forEach((p,i)=>{
-  const hole=new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.58,0.05,48),wellMat);
-  hole.position.set(p.x,TOP+0.008,p.z); hole.receiveShadow=true; scene.add(hole);
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.69,0.065,16,64),phys(PIT_COL[i],{roughness:0.3,clearcoat:1}));
-  rim.rotation.x=Math.PI/2; rim.position.set(p.x,TOP+0.04,p.z); rim.castShadow=true; scene.add(rim); rims.push(rim);
-});
-// Белсенді отаудың үстіндегі жарық шоқ
-halo=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,1.6,48,1,true),new THREE.MeshBasicMaterial({color:0x5B6CFF,transparent:true,opacity:0.0,side:THREE.DoubleSide,depthWrite:false}));
-halo.position.y=TOP+0.8; scene.add(halo);
-
-const KAZ={co2:new THREE.Vector3(-2.05,TOP,0), energy:new THREE.Vector3(2.05,TOP,0)};
-[[KAZ.co2,0xC3CCE0,0x8E9CC2],[KAZ.energy,0xBFEADF,0x47C4A2]].forEach(([p,inC,frC])=>{
-  const g=new THREE.Mesh(slab(3.5,1.05,0.05,0.4,0),phys(inC,{roughness:0.8,clearcoat:0}));
-  g.position.set(p.x,TOP+0.01,p.z); g.receiveShadow=true; scene.add(g);
-  const fr=new THREE.Mesh(slab(3.7,1.25,0.06,0.5,0.02),phys(frC,{roughness:0.35,clearcoat:1}));
-  fr.position.set(p.x,TOP-0.005,p.z); scene.add(fr);
-});
-const DISHES={glu:new THREE.Vector3(-6.45,0.0,0), pa:new THREE.Vector3(-6.45,0.0,-1.75), pb:new THREE.Vector3(-6.45,0.0,1.75)};
-const dishMat=phys(0xFFD3C0,{roughness:0.3,clearcoat:1});
-const dishIn=phys(0xE9A88E,{roughness:0.7,clearcoat:0});
-Object.values(DISHES).forEach(p=>{
-  const d=new THREE.Mesh(new THREE.CylinderGeometry(0.68,0.54,0.14,48),dishMat); d.position.copy(p); d.castShadow=true; d.receiveShadow=true; scene.add(d);
-  const di=new THREE.Mesh(new THREE.CylinderGeometry(0.56,0.56,0.02,48),dishIn); di.position.set(p.x,p.y+0.075,p.z); di.receiveShadow=true; scene.add(di);
-});
-const TRAY=new THREE.Vector3(-6.45,0.0,3.3);
-const tray=new THREE.Mesh(slab(1.6,0.6,0.12,0.18,0.03),dishMat); tray.position.copy(TRAY); tray.castShadow=true; tray.receiveShadow=true; scene.add(tray);
-const GTRAY=new THREE.Vector3(-6.45,0.0,-3.3);
-const gtray=new THREE.Mesh(slab(1.0,0.6,0.12,0.18,0.03),dishMat); gtray.position.copy(GTRAY); gtray.castShadow=true; gtray.receiveShadow=true; scene.add(gtray);
-
-const ETCZ=3.85, STZ=4.95;
-const etcMat=phys(0x2EC0D6,{roughness:0.25,clearcoat:1,transmission:0});
-const etcBar=new THREE.Mesh(slab(10.0,0.6,0.22,0.25,0.04),etcMat); etcBar.position.set(0,0.0,ETCZ); etcBar.castShadow=true; etcBar.receiveShadow=true; scene.add(etcBar);
-// мембрана белоктары: тізбек бойындағы кішкене «кешендер»
-const protMat=phys(0x2FA7BE,{roughness:0.3,clearcoat:1});
-[-4.4,-1.2,1.6,4.0].forEach(x=>{ const pr=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.13,0.42,20),protMat); pr.position.set(x+0.4,0.1,ETCZ-0.38); pr.castShadow=true; scene.add(pr); });
-const storeMat=phys(0xFFE29A,{roughness:0.55,clearcoat:0.5});
-const storeBox=new THREE.Mesh(slab(10.0,1.05,0.14,0.35,0.03),storeMat); storeBox.position.set(0,-0.04,STZ); storeBox.receiveShadow=true; scene.add(storeBox);
-const ETC_X=i=>-4.4+i*0.8;
-const CW=0.42, GAP=0.36, ST_X0=-(18*CW+5*GAP)/2;
+let fly=null,autoCam=true,userMoved=false,flyTo=()=>{},syn,dots,narrow=()=>innerWidth<=980;
+let scene,camera,controls,meshes={},posFor,stations=[],stLabels=[],labelEls=[],ghosts=[],pops=[],waves=[],flow=[],confetti=[];
+const V=(x,y,z)=>new (window.THREE?THREE.Vector3:Object)(x,y,z);
+// Кеңістіктегі орындар
+const RING_C=V(-2.6,0,0), RING_R=3.1;
+const ST_POS=[...Array(8)].map((_,i)=>{ const a=i*Math.PI/4; return V(RING_C.x+Math.sin(a)*RING_R,0,RING_C.z-Math.cos(a)*RING_R); });
+const GLY={glu:V(-12.4,0,0),pa:V(-12.4,0,-2.3),pb:V(-12.4,0,2.3),gtray:V(-14.6,0,0)};
+const GATE=V(-8.25,0,0);
+const KAZ={co2:V(-2.6,0,-0.95),energy:V(-2.6,0,0.95)};
+const ETC_X=i=>2.1+i*0.56, ETC_Z=-1.0;
+const ST_C=V(1.6,-1.6,6.6), CW=0.4, GAP=0.34, ST_X0=ST_C.x-(18*CW+5*GAP)/2;
 function storeXY(slot){
   let g=0,base=0; while(slot>=base+GROUPS[g]){ base+=GROUPS[g]; g++; }
   const j=slot-base, cols=GROUPS[g]/2; let x=ST_X0;
   for(let i=0;i<g;i++) x+=GROUPS[i]/2*CW+GAP;
-  return {x:x+(j%cols)*CW, z:STZ-0.2+Math.floor(j/cols)*0.4, g};
+  return {x:x+(j%cols)*CW+CW/2, z:ST_C.z-0.2+Math.floor(j/cols)*0.4, g};
 }
-function groupCenter(g){ let x=ST_X0; for(let i=0;i<g;i++) x+=GROUPS[i]/2*CW+GAP; return x+(GROUPS[g]/2-1)*CW/2; }
+function groupCenter(g){ let x=ST_X0; for(let i=0;i<g;i++) x+=GROUPS[i]/2*CW+GAP; return x+GROUPS[g]/2*CW/2; }
 
-const arrowMat=phys(0x5B6CFF,{roughness:0.3,clearcoat:1});
-function arrow(x,z,dir){
-  const m=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.36,20),arrowMat);
-  m.position.set(x,TOP+0.08,z); m.castShadow=true;
-  if(dir==='+x') m.rotation.z=-Math.PI/2;
-  if(dir==='-x') m.rotation.z=Math.PI/2;
-  if(dir==='+z') m.rotation.x=Math.PI/2;
-  if(dir==='-z') m.rotation.x=-Math.PI/2;
-  scene.add(m);
-}
-arrow(-2.4,-1.65,'+x'); arrow(0,-1.65,'+x'); arrow(2.4,-1.65,'+x');
-arrow(4.6,0,'+z');
-arrow(2.4,1.65,'-x'); arrow(0,1.65,'-x'); arrow(-2.4,1.65,'-x');
-arrow(-4.6,0,'-z');
+if(three){
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+scene=new THREE.Scene();
+camera=new THREE.PerspectiveCamera(40,1,0.1,200);
+controls=new THREE.OrbitControls(camera,cv);
+controls.enableDamping=true; controls.dampingFactor=0.07; controls.minDistance=5; controls.maxDistance=60;
+controls.maxPolarAngle=Math.PI*0.47; controls.rotateSpeed=0.7; controls.zoomSpeed=0.9; controls.panSpeed=0.8;
 
-const MATS={
-  carbon:phys(0xFFFFFF,{roughness:0.25,clearcoat:1,sheen:0}),
-  nadh:phys(0x3D7FE0,{roughness:0.22,clearcoat:1}),
-  fadh:phys(0x9B6BEA,{roughness:0.22,clearcoat:1}),
-  atp:phys(0xF2B632,{roughness:0.18,metalness:0.35,clearcoat:1})
-};
-const stoneGeo=new THREE.SphereGeometry(0.17,32,20);
-meshes={};
-stones.forEach(s=>{ const m=new THREE.Mesh(stoneGeo,MATS[s.type]); m.scale.set(1,0.78,1); m.castShadow=true; scene.add(m); meshes[s.id]=m; });
+scene.add(new THREE.HemisphereLight(0xFFFFFF,0xE9D8CF,0.75));
+const sun=new THREE.DirectionalLight(0xFFF6EE,1.1); sun.position.set(-6,16,10); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); sun.shadow.bias=-0.0005; sun.shadow.radius=5;
+Object.assign(sun.shadow.camera,{left:-20,right:16,top:12,bottom:-12,near:1,far:50}); scene.add(sun);
+const fill=new THREE.DirectionalLight(0xBFE9FF,0.35); fill.position.set(10,6,-10); scene.add(fill);
 
-const ghostGeo=new THREE.SphereGeometry(0.13,14,10);
-for(let i=0;i<90;i++){ const g=new THREE.Mesh(ghostGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false})); g.visible=false; scene.add(g); ghosts.push(g); }
-POP={glu:new THREE.Vector3(DISHES.glu.x,0.5,DISHES.glu.z),tray:new THREE.Vector3(TRAY.x,0.5,TRAY.z),store:new THREE.Vector3(0,0.5,STZ),etc:new THREE.Vector3(0,0.6,ETCZ)};
-const SLOT=[[0,0],[0.32,0],[-0.32,0],[0.16,0.28],[-0.16,0.28],[0.16,-0.28],[-0.16,-0.28]];
-const SY=TOP+0.13;
-posFor=function(st){
-  if(st.where==='pit'){ const p=PIT_POS[st.pit], o=SLOT[st.slot%SLOT.length]; return new THREE.Vector3(p.x+o[0],SY,p.z+o[1]); }
-  if(st.where==='glu'){ const o=[[-0.3,-0.16],[0,-0.16],[0.3,-0.16],[-0.3,0.16],[0,0.16],[0.3,0.16]][st.slot],d=DISHES.glu; return new THREE.Vector3(d.x+o[0],d.y+0.2,d.z+o[1]); }
-  if(st.where==='prep') return new THREE.Vector3(TRAY.x-0.54+st.slot*0.36,TRAY.y+0.18,TRAY.z);
-  if(st.where==='gtray') return new THREE.Vector3(GTRAY.x-0.2+st.slot*0.4,GTRAY.y+0.18,GTRAY.z);
-  if(st.where==='etc') return new THREE.Vector3(ETC_X(st.slot),0.25,ETCZ);
-  if(st.where==='store'){ const p=storeXY(st.slot); return new THREE.Vector3(p.x,0.14,p.z); }
-  if(st.where==='pa'||st.where==='pb'){ const o=[[-0.24,-0.12],[0.24,-0.12],[0,0.22]][st.slot%3],d=DISHES[st.where]; return new THREE.Vector3(d.x+o[0],d.y+0.2,d.z+o[1]); }
-  if(st.where==='co2') return new THREE.Vector3(KAZ.co2.x-1.2+st.slot*0.42,SY,KAZ.co2.z);
-  if(st.where==='energy'){ const col=st.slot%7,row=Math.floor(st.slot/7); return new THREE.Vector3(KAZ.energy.x-1.3+col*0.42,SY,KAZ.energy.z-0.2+row*0.4); }
-  const p=PIT_POS[st.pit]; return new THREE.Vector3(p.x,SY+0.6,p.z);
-};
+const M=(c,o)=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.42,metalness:0,clearcoat:.7,clearcoatRoughness:.22},o||{}));
+const ground=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.ShadowMaterial({opacity:.13}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-3.1; ground.receiveShadow=true; scene.add(ground);
 
-function addLabel(html,pos){ const d=document.createElement('div'); d.className='lbl'; d.innerHTML=html; labelsEl.appendChild(d); labelEls.push({el:d,pos}); return d; }
-pitLabels=PITS.map((n,i)=>{
-  const p=PIT_POS[i]; const z=p.z<0?p.z-1.05:p.z+1.05;
-  const L=addLabel('<i class="no">'+(i+1)+'</i>'+(i===0?'<span class="tag">Бастау</span>':'')+'<b>'+n+'</b><span class="cc"></span>',new THREE.Vector3(p.x,TOP+0.1,z)); L.classList.add('pit'); return L;
+// --- Митохондрия қабығы (капсула, жалпақ)
+function capsule(len,r,seg){ const pts=[]; const h=len/2-r;
+  for(let i=0;i<=seg;i++){ const a=-Math.PI/2+i/seg*Math.PI/2; pts.push(new THREE.Vector2(Math.cos(a)*r,-h+Math.sin(a)*r)); }
+  for(let i=0;i<=seg;i++){ const a=i/seg*Math.PI/2; pts.push(new THREE.Vector2(Math.cos(a)*r,h+Math.sin(a)*r)); }
+  const g=new THREE.LatheGeometry(pts,72); g.rotateZ(Math.PI/2); return g; }
+const mito=new THREE.Group(); mito.position.set(0.6,0,0.2); scene.add(mito);
+const outer=new THREE.Mesh(capsule(19.5,5.6,20),new THREE.MeshPhysicalMaterial({color:0xFF9E80,roughness:.3,clearcoat:1,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide}));
+outer.scale.set(1,.5,1); mito.add(outer);
+const outerRim=new THREE.Mesh(capsule(19.7,5.7,20),new THREE.MeshBasicMaterial({color:0xFF7A59,transparent:true,opacity:.10,side:THREE.BackSide,depthWrite:false}));
+outerRim.scale.set(1,.5,1); mito.add(outerRim);
+const floor=new THREE.Mesh(capsule(18.6,5.1,20),M(0xFFE6DC,{roughness:.6,clearcoat:.3}));
+floor.scale.set(1,.06,1); floor.position.y=-0.42; floor.receiveShadow=true; mito.add(floor);
+// Кристалар (ішкі мембрана қатпарлары) — тізбек аймағында
+const cristaMat=M(0xFFB59E,{transparent:true,opacity:.55,roughness:.5});
+for(let i=0;i<4;i++){ const w=new THREE.Mesh(new THREE.TorusGeometry(.8,.12,12,40,Math.PI),cristaMat);
+  w.position.set(2.4+i*1.9,-0.35,-3.5); w.scale.set(1,.9,1); mito.add(w); }
+
+// --- Цитоплазма: гликолиз алаңдары
+const padMat=M(0xFFFFFF,{roughness:.35}); const padTop=M(0xFFE3D6,{roughness:.7,clearcoat:0});
+function pad(p,r,col){ const g=new THREE.Group(); g.position.copy(p);
+  const b=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.9,.22,6),padMat); b.castShadow=b.receiveShadow=true; g.add(b);
+  const t=new THREE.Mesh(new THREE.CylinderGeometry(r*.84,r*.84,.02,6),col?M(col,{roughness:.7,clearcoat:0}):padTop); t.position.y=.115; t.receiveShadow=true; g.add(t);
+  scene.add(g); return g; }
+pad(GLY.glu,1.0); pad(GLY.pa,.85); pad(GLY.pb,.85); pad(GLY.gtray,.75,0xDCE8FF);
+// Мембрана қақпасы (ПЖҚ → ацетил-КоА)
+const gate=new THREE.Mesh(new THREE.TorusGeometry(1.0,.12,16,48),M(0xFF7A59,{roughness:.3}));
+gate.position.copy(GATE).add(V(-0.35,0.2,0)); gate.rotation.y=Math.PI/2; gate.castShadow=true; scene.add(gate);
+const gateBase=new THREE.Mesh(new THREE.BoxGeometry(.55,.12,1.8),padMat); gateBase.position.copy(GATE).add(V(0,-.05,0)); gateBase.receiveShadow=true; scene.add(gateBase);
+
+// --- Кребс сақинасы: 8 бекет
+const ringTrack=new THREE.Mesh(new THREE.TorusGeometry(RING_R,.07,10,160),M(0xFFFFFF,{roughness:.3}));
+ringTrack.rotation.x=Math.PI/2; ringTrack.position.copy(RING_C).add(V(0,-.05,0)); scene.add(ringTrack);
+const ringDisc=new THREE.Mesh(new THREE.CircleGeometry(RING_R-0.9,64),M(0xFFF6F1,{roughness:.8,clearcoat:0,transparent:true,opacity:.9}));
+ringDisc.rotation.x=-Math.PI/2; ringDisc.position.copy(RING_C).add(V(0,-.12,0)); ringDisc.receiveShadow=true; scene.add(ringDisc);
+ST_POS.forEach((p,i)=>{
+  const g=new THREE.Group(); g.position.copy(p); scene.add(g);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.78,.7,.26,48),M(0xFFFFFF,{roughness:.3})); base.position.y=-.14; base.castShadow=base.receiveShadow=true; g.add(base);
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(.66,.66,.02,48),M(new THREE.Color(ST_COL[i]).lerp(new THREE.Color(0xffffff),.45),{roughness:.8,clearcoat:0})); top.position.y=.0; top.receiveShadow=true; g.add(top);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.74,.06,14,64),M(new THREE.Color(ST_COL[i]),{roughness:.25,emissive:new THREE.Color(ST_COL[i]),emissiveIntensity:0}));
+  ring.rotation.x=Math.PI/2; ring.position.y=.02; g.add(ring);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,2.2,40,1,true),new THREE.MeshBasicMaterial({color:new THREE.Color(ST_COL[i]),transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  beam.position.y=1.1; g.add(beam);
+  stations.push({g,ring,beam,base});
 });
-addLabel('<b>CO₂ қазаны</b>',new THREE.Vector3(KAZ.co2.x,TOP+0.1,KAZ.co2.z+0.88));
-addLabel('<b>Энергия қазаны</b>',new THREE.Vector3(KAZ.energy.x,TOP+0.1,KAZ.energy.z+0.88));
-dishLabels={
-  glu:addLabel('',new THREE.Vector3(DISHES.glu.x-1.35,0.1,DISHES.glu.z)),
-  pa:addLabel('',new THREE.Vector3(DISHES.pa.x,0.1,DISHES.pa.z-0.98)),
-  pb:addLabel('',new THREE.Vector3(DISHES.pb.x,0.1,DISHES.pb.z+0.98))
-};
-prepLabel=addLabel('',new THREE.Vector3(TRAY.x,0.1,TRAY.z+0.65));
-gtrayLabel=addLabel('',new THREE.Vector3(GTRAY.x,0.1,GTRAY.z-0.65));
-addLabel('<b>Электрондық-тасымалдау тізбегі</b><span class="cc">митохондрияның ішкі мембранасы</span>',new THREE.Vector3(6.5,0.1,ETCZ));
-storeLabel=addLabel('',new THREE.Vector3(6.5,0.1,STZ));
-groupLabels=GROUPS.map((n,g)=>{ const d=addLabel('',new THREE.Vector3(groupCenter(g),0.1,STZ+0.8)); d.classList.add('num'); return d; });
+// Ағын бөлшектері: цикл бағытын көрсетеді
+const flowGeo=new THREE.SphereGeometry(.05,10,8), flowMat=new THREE.MeshBasicMaterial({color:0xFF9F43,transparent:true,opacity:.85});
+for(let i=0;i<36;i++){ const m=new THREE.Mesh(flowGeo,flowMat); scene.add(m); flow.push({m,o:i/36}); }
+// Бағыт жебелері
+const arrowMat=M(0xFF9F43,{roughness:.3});
+for(let i=0;i<8;i++){ const a=(i+.5)*Math.PI/4; const c=new THREE.Mesh(new THREE.ConeGeometry(.12,.32,18),arrowMat);
+  c.position.set(RING_C.x+Math.sin(a)*RING_R,.02,RING_C.z-Math.cos(a)*RING_R);
+  c.rotation.order='YXZ'; c.rotation.y=-a; c.rotation.x=-Math.PI/2; c.rotation.z=Math.PI; c.lookAt(RING_C.x+Math.sin(a+.3)*RING_R,.02,RING_C.z-Math.cos(a+.3)*RING_R); c.rotateX(Math.PI/2); scene.add(c); }
+// Қазандар (сақина ортасында)
+function bowl(p,col,w,d){ const g=new THREE.Group(); g.position.copy(p); scene.add(g);
+  const sh=new THREE.Shape(); const x=-w/2,y=-d/2,r=.28; sh.moveTo(x+r,y); sh.lineTo(x+w-r,y); sh.quadraticCurveTo(x+w,y,x+w,y+r); sh.lineTo(x+w,y+d-r); sh.quadraticCurveTo(x+w,y+d,x+w-r,y+d); sh.lineTo(x+r,y+d); sh.quadraticCurveTo(x,y+d,x,y+d-r); sh.lineTo(x,y+r); sh.quadraticCurveTo(x,y,x+r,y);
+  const geo=new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:3}); geo.rotateX(-Math.PI/2);
+  const m=new THREE.Mesh(geo,M(col,{roughness:.35,transparent:true,opacity:.9})); m.position.y=-.22; m.receiveShadow=true; g.add(m); return g; }
+bowl(KAZ.co2,0xE2E8F0,1.9,1.05); bowl(KAZ.energy,0xD5F5EE,1.9,1.15);
 
-// ---------- Камера: бұру, үлкейту, кезеңге автоматты бұрылу ----------
-target=new THREE.Vector3(-0.3,0,1.0);
-function baseRad(){ const asp=stage.clientWidth/stage.clientHeight; return asp<0.9?42:(asp<1.4?25.5:20.5); }
-function basePol(){ const asp=stage.clientWidth/stage.clientHeight; return asp<0.9?0.62:0.9; }
-function defaultView(){ az=0; pol=basePol(); rad=baseRad(); target.set(-0.3,0,1.0); }
-placeCam=function(){ pol=Math.max(0.12,Math.min(1.35,pol)); rad=Math.max(6,Math.min(48,rad));
-  camera.position.set(target.x+rad*Math.sin(pol)*Math.sin(az),target.y+rad*Math.cos(pol),target.z+rad*Math.sin(pol)*Math.cos(az)); camera.lookAt(target); };
-// Әр кезеңге арналған көрініс
-focusFor=function(n){
-  const asp=stage.clientWidth/stage.clientHeight, narrow=asp<0.9;
-  if(n<K0) return {t:new THREE.Vector3(narrow?-5.2:-4.6,0,0.4),r:baseRad()*(narrow?0.6:0.66),p:basePol()+0.05,a:narrow?0:0.12};
-  if(n<=KEND) return {t:new THREE.Vector3(0,0,0.5),r:baseRad()*(narrow?0.68:0.64),p:basePol()-(narrow?0:0.12),a:0};
-  return {t:new THREE.Vector3(0,0,narrow?3.2:2.4),r:baseRad()*(narrow?0.78:0.68),p:basePol()-(narrow?-0.06:0.1),a:0};
+// --- Электрондық-тасымалдау тізбегі (ішкі мембрана)
+const mem=new THREE.Mesh(new THREE.BoxGeometry(7.4,.5,.38),M(0xFFC2AE,{roughness:.5}));
+mem.position.set(ETC_X(5.5),-.1,ETC_Z-.55); mem.castShadow=mem.receiveShadow=true; scene.add(mem);
+const lane=new THREE.Mesh(new THREE.BoxGeometry(7.2,.08,.62),M(0xDDEBFF,{roughness:.6}));
+lane.position.set(ETC_X(5.5),-.2,ETC_Z); lane.receiveShadow=true; scene.add(lane);
+const cplx=[[ETC_X(1),0x60A5FA,1.1],[ETC_X(4.4),0x818CF8,.9],[ETC_X(7.6),0xA78BFA,1.0],[ETC_X(10.6),0x34D399,1.25]];
+cplx.forEach(([x,c,h])=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,h,28),M(c,{roughness:.3})); m.position.set(x,h/2-.1,ETC_Z-.55); m.castShadow=true; scene.add(m);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),M(c,{roughness:.3})); cap.position.set(x,h-.1,ETC_Z-.55); cap.castShadow=true; scene.add(cap); });
+// АТФ-синтаза (саңырауқұлақ пішіні)
+syn=new THREE.Group(); syn.position.set(ETC_X(12.3),0,ETC_Z-.55); scene.add(syn);
+const stalk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.2,16),M(0xF5B82E)); stalk.position.y=.5; syn.add(stalk);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.45,28,20),M(0xF5B82E,{roughness:.25,metalness:.2})); head.position.y=1.25; head.castShadow=true; syn.add(head);
+
+// --- АТФ батареясы (митохондрия алдында)
+const shelf=new THREE.Mesh(new THREE.BoxGeometry(18*CW+5*GAP+.6,.16,1.25),M(0xFFFFFF,{roughness:.3}));
+shelf.position.copy(ST_C).add(V(0,-.2,0)); shelf.castShadow=shelf.receiveShadow=true; scene.add(shelf);
+GROUPS.forEach((n,g)=>{ const w=n/2*CW+.08; const t=new THREE.Mesh(new THREE.BoxGeometry(w,.03,.92),M(g<1?0xFFE3D6:(g<2?0xD5F5EE:0xDDEBFF),{roughness:.7,clearcoat:0}));
+  t.position.set(groupCenter(g),ST_C.y-.1,ST_C.z); t.receiveShadow=true; scene.add(t); });
+
+// --- Құмалақтар
+const MATS={carbon:M(0xFBF7F0,{roughness:.25,clearcoat:1}),nadh:M(0x3B82F6,{roughness:.2,clearcoat:1}),fadh:M(0xA855F7,{roughness:.2,clearcoat:1}),atp:M(0xF5B82E,{roughness:.16,metalness:.35,clearcoat:1})};
+const sGeo=new THREE.SphereGeometry(.185,32,20);
+stones.forEach(s=>{ const m=new THREE.Mesh(sGeo,MATS[s.type]); m.castShadow=true; scene.add(m); meshes[s.id]=m; });
+const gGeo=new THREE.SphereGeometry(.12,12,8);
+for(let i=0;i<120;i++){ const g=new THREE.Mesh(gGeo,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false})); g.visible=false; scene.add(g); ghosts.push(g); }
+// Матрикстегі қалқыған бөлшектер
+const pN=260, pPos=new Float32Array(pN*3);
+for(let i=0;i<pN;i++){ pPos[i*3]=-8+Math.random()*18; pPos[i*3+1]=-0.3+Math.random()*2.6; pPos[i*3+2]=-4.6+Math.random()*9.2; }
+const pGeo=new THREE.BufferGeometry(); pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+dots=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xFF9E80,size:.06,transparent:true,opacity:.55,depthWrite:false})); scene.add(dots);
+
+const SLOT=[[0,0],[.33,0],[-.33,0],[.16,.29],[-.16,.29],[.16,-.29],[-.16,-.29]];
+const Y0=.15;
+posFor=function(st){
+  switch(st.where){
+    case 'pit':{ const p=ST_POS[st.pit], o=SLOT[st.slot%7]; return V(p.x+o[0],Y0+.02,p.z+o[1]); }
+    case 'glu':{ const o=[[-.32,-.18],[0,-.18],[.32,-.18],[-.32,.18],[0,.18],[.32,.18]][st.slot],d=GLY.glu; return V(d.x+o[0],.3,d.z+o[1]); }
+    case 'pa': case 'pb':{ const o=[[-.25,-.13],[.25,-.13],[0,.23]][st.slot%3],d=GLY[st.where]; return V(d.x+o[0],.3,d.z+o[1]); }
+    case 'gtray': return V(GLY.gtray.x,.3,GLY.gtray.z-.2+st.slot*.4);
+    case 'prep': return V(GATE.x,.2,GATE.z-.6+st.slot*.4);
+    case 'co2':{ const p=KAZ.co2; return V(p.x-.62+st.slot*.42,Y0,p.z); }
+    case 'energy':{ const p=KAZ.energy,col=st.slot%4,row=Math.floor(st.slot/4); return V(p.x-.63+col*.42,Y0,p.z-.36+row*.36); }
+    case 'etc': return V(ETC_X(st.slot),.12,ETC_Z);
+    case 'store':{ const q=storeXY(st.slot); return V(q.x,ST_C.y+.12,q.z); }
+  }
+  const p=ST_POS[st.pit]; return V(p.x,1.0,p.z);
 };
-function flyTo(n){ if(!autoCam) return; const f=focusFor(n); camTo={t:f.t,r:f.r,p:f.p,a:f.a}; }
-let pinch0=0,rad0=0;
-const hideHint=()=>$('hint').classList.add('gone');
-cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); camTo=null; vaz=vpol=0; hideHint(); if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; pinch0=Math.hypot(a.x-b.x,a.y-b.y); rad0=rad; } });
-cv.addEventListener('pointermove',e=>{ if(!ptrs.has(e.pointerId)) return; const prev=ptrs.get(e.pointerId),cur={x:e.clientX,y:e.clientY}; ptrs.set(e.pointerId,cur);
-  if(ptrs.size===1){ vaz=-(cur.x-prev.x)*0.008; vpol=-(cur.y-prev.y)*0.006; az+=vaz; pol+=vpol; placeCam(); }
-  else if(ptrs.size===2){ const [a,b]=[...ptrs.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); if(pinch0>0&&d>0){ rad=rad0*pinch0/d; placeCam(); } } });
-const up=e=>{ ptrs.delete(e.pointerId); if(ptrs.size<2) pinch0=0; };
-cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{ e.preventDefault(); camTo=null; hideHint(); rad*=1+Math.sign(e.deltaY)*0.08; placeCam(); },{passive:false});
-$('viewBtn').addEventListener('click',()=>{ const f=focusFor(step); camTo=null; defaultView(); if(autoCam){ target.copy(f.t); rad=f.r; pol=f.p; az=f.a; } placeCam(); });
-$('camBtn').addEventListener('click',()=>{ autoCam=!autoCam; $('camBtn').classList.toggle('on',autoCam); $('camBtn').setAttribute('aria-pressed',autoCam); if(autoCam) flyTo(step); else camTo=null; });
-let lastW=0,lastH=0;
-function resize(){ const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); if(lastW&&(Math.abs(w-lastW)>40||Math.abs(h-lastH)>40)) flyTo(step); lastW=w; lastH=h; }
-new ResizeObserver(resize).observe(stage);
-resize(); defaultView(); { const f=focusFor(0); target.copy(f.t); rad=f.r; pol=f.p; az=f.a; } placeCam();
-} else {
-  // 3D жоқ болса да оқу мәтіні жұмыс істей берсін
-  $('camBtn').disabled=true; $('viewBtn').disabled=true;
+
+// --- HTML белгілер
+function addLabel(html,pos,cls){ const d=document.createElement('div'); d.className='lb'+(cls?' '+cls:''); d.innerHTML=html; labelsEl.appendChild(d); labelEls.push({el:d,pos}); return d; }
+ST_POS.forEach((p,i)=>{ const out=V(p.x-RING_C.x,0,p.z-RING_C.z).normalize().multiplyScalar(1.15);
+  const L=addLabel('<span class="no">'+(i+1)+'</span><span class="nm">'+(i===0?'Бастау · ':'')+PITS[i]+'<small></small></span>',V(p.x+out.x,.4,p.z+out.z),'st'); L.style.setProperty('--c',ST_COL[i]); stLabels.push(L); });
+addLabel('CO₂ қазаны',V(KAZ.co2.x,.15,KAZ.co2.z-.75),'minor');
+addLabel('Энергия қазаны',V(KAZ.energy.x,.15,KAZ.energy.z+.85),'minor');
+addLabel('Цитоплазма',V(-12.4,0.4,-3.9),'zone minor'); addLabel('Митохондрия',V(-6.6,0.4,-3.6),'zone minor'); addLabel('Ішкі мембрана',V(ETC_X(2),1.4,ETC_Z-.6),'zone minor');
+window.__L={glu:addLabel('',V(GLY.glu.x,.5,GLY.glu.z+1.35)),pa:addLabel('',V(GLY.pa.x,.5,GLY.pa.z-1.15)),pb:addLabel('',V(GLY.pb.x,.5,GLY.pb.z+1.15)),
+  gtray:addLabel('',V(GLY.gtray.x,.5,GLY.gtray.z+1.05)),prep:addLabel('',V(GATE.x,.5,GATE.z+1.3)),
+  etc:addLabel('Электрондық-тасымалдау тізбегі<small>1 НАД·Н₂ → 3 АТФ · 1 ФАД·Н₂ → 2 АТФ</small>',V(ETC_X(5.5),.4,ETC_Z+.75),'minor'),
+  syn:addLabel('АТФ-синтаза',V(ETC_X(12.3),2.0,ETC_Z-.55),'minor'),
+  store:addLabel('',V(ST_C.x,.3,ST_C.z+1.1)),
+  grp:GROUPS.map((n,g)=>addLabel('',V(groupCenter(g),ST_C.y+.2,ST_C.z-.75),'grp'))};
+
+/* --- Камера: кинематикалық ұшу --- */
+function shot(n){
+  const P=n<0?{t:V(-1.5,0,1.2),p:V(-1.5,17,24)}:null; if(P) return P;
+  if(n<=1) return {t:V(-13.0,0,0),p:V(-11.6,8.2,10.6)};
+  if(n===2) return {t:V(-10.6,0,0),p:V(-9.6,8.4,11.2)};
+  if(n<=KEND){ const pit=Math.max(0,STATES[n]._pit), a=pit*Math.PI/4, yaw=Math.sin(a)*.55;
+    const t=V(RING_C.x+Math.sin(a)*.9,0,RING_C.z-Math.cos(a)*.6);
+    return {t,p:V(t.x+Math.sin(yaw)*11.2,10.4,t.z+Math.cos(yaw)*11.2)}; }
+  if(n<TOTAL) return {t:V(3.2,-.6,2.8),p:V(3.0,13.6,18.6)};
+  return {t:V(1.8,-1.2,5.6),p:V(1.5,9.8,17.6)};
 }
-$('fsBtn').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen(); else if(stage.requestFullscreen) stage.requestFullscreen().catch(()=>{}); });
+function adjust(S){ const k=narrow()?(innerWidth/innerHeight<.8?1.55:1.25):1; const d=S.p.clone().sub(S.t).multiplyScalar(k); return {t:S.t.clone(),p:S.t.clone().add(d)}; }
+flyTo=function(n,instant){ if(!autoCam&&!instant) return; const S=adjust(shot(n));
+  if(instant||reduce){ camera.position.copy(S.p); controls.target.copy(S.t); controls.update(); fly=null; return; }
+  const d=camera.position.distanceTo(S.p)+controls.target.distanceTo(S.t);
+  fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:S.p,t1:S.t,s:performance.now(),dur:Math.min(2400,900+d*55)}; };
+controls.addEventListener('start',()=>{ fly=null; userMoved=true; });
+window.__flyTo=flyTo; window.__shot=shot;
 
+/* --- Өлшем және проекция ығысуы (карталар жабып тұрмасын) --- */
+function resize(){ const w=host.clientWidth,h=host.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
+  if(!narrow()){ const left=document.querySelector('.story').getBoundingClientRect().right, right=innerWidth-document.querySelector('.hud').getBoundingClientRect().left;
+    const dx=(left-right)/2, dy=-30; camera.setViewOffset(w,h,-dx,-dy,w,h); } else camera.clearViewOffset();
+  camera.updateProjectionMatrix(); }
+addEventListener('resize',()=>{ resize(); if(autoCam) flyTo(step,false); });
+resize();
+camera.position.set(-1.5,17,24); controls.target.set(-1.5,0,1.2); controls.update();
+}
+
+/* =========================================================
+   4. АНИМАЦИЯ
+   ========================================================= */
+let anims=[], step=0, current=STATES[0], started=false;
 function applyState(s,animate,fromS){
-  if(!meshes) return;
+  if(!three) return;
+  const now=performance.now();
   Object.keys(meshes).forEach(id=>{
     const m=meshes[id], st=s[id], end=posFor(st), visible=st.where!=='hidden';
-    if(!animate||reduce||!fromS){ m.position.copy(end); m.visible=visible; m.scale.set(1,0.78,1); return; }
+    if(!animate||reduce||!fromS){ m.position.copy(end); m.visible=visible; m.scale.setScalar(1); return; }
     const prev=fromS[id];
     if(prev.where===st.where&&prev.slot===st.slot&&prev.pit===st.pit){ m.visible=visible; return; }
     const appearing=!m.visible&&visible;
     const sp=(stones.find(x=>x.id===id)||{}).spawn;
-    const start=appearing?(sp?posFor(sp):posFor({where:'pit',pit:Math.max(0,s._pit),slot:0})).add(new THREE.Vector3(0,0.5,0)):m.position.clone();
+    const start=appearing?(sp?posFor(sp):posFor({where:'pit',pit:Math.max(0,s._pit),slot:0})).add(V(0,.6,0)):m.position.clone();
     const viaPit=(st.where==='co2'&&prev.where==='pit'&&s._pit>=0);
-    const mid=viaPit?posFor({where:'pit',pit:s._pit,slot:0}).add(new THREE.Vector3(0,0.15,0)):null;
-    anims.push({m,start,mid,end,t0:performance.now(),dur:viaPit?1500:(appearing?1100:850),delay:appearing?650:0,appearing,hist:[],col:m.material.color});
-    if(appearing){ m.visible=true; m.scale.set(0.01,0.01,0.01); m.position.copy(start); }
+    const mid=viaPit?posFor({where:'pit',pit:s._pit,slot:0}).add(V(0,.2,0)):null;
+    const dist=start.distanceTo(end)+(mid?start.distanceTo(mid):0);
+    const delay=appearing?550:(st.where==='store'&&prev.where==='hidden'?550:0)+Math.random()*120;
+    anims.push({m,start,mid,end,t0:now,dur:Math.min(1900,650+dist*110),delay,appearing,h:Math.min(2.6,.5+dist*.22),hist:[],col:m.material.color});
+    if(appearing){ m.visible=true; m.scale.setScalar(.01); m.position.copy(start); }
   });
 }
-function arcLerp(a,b,t,h){ const p=a.clone().lerp(b,t); p.y+=Math.sin(Math.PI*t)*h; return p; }
-function ease(t){ return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+const arc=(a,b,t,h)=>{ const p=a.clone().lerp(b,t); p.y+=Math.sin(Math.PI*t)*h; return p; };
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const easeOutBack=t=>{ const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
+function wave(pos,col){ if(!three||reduce) return; const m=new THREE.Mesh(new THREE.RingGeometry(.7,.82,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false}));
+  m.rotation.x=-Math.PI/2; m.position.copy(pos).setY(.05); scene.add(m); waves.push({m,t0:performance.now()}); }
+function popUp(pos,list){ if(!three||!pos) return; list.forEach((it,i)=>{ const d=document.createElement('div'); d.className='pop '+it[1]; d.textContent=it[0]; d.style.opacity=0; labelsEl.appendChild(d);
+  pops.push({el:d,pos:pos.clone().add(V((i-(list.length-1)/2)*1.1,0,0)),t0:performance.now()+450+i*230}); }); }
+function burst(){ if(!three||reduce) return; const g=new THREE.SphereGeometry(.12,12,8);
+  for(let i=0;i<70;i++){ const m=new THREE.Mesh(g,i%5?MATS_ATP():new THREE.MeshBasicMaterial({color:[0xFF7A59,0x14B8A6,0x3B82F6][i%3]})); m.position.copy(ST_C).add(V((Math.random()-.5)*6,.3,(Math.random()-.5)*1));
+    scene.add(m); confetti.push({m,v:V((Math.random()-.5)*.12,.16+Math.random()*.14,(Math.random()-.5)*.12),t0:performance.now()}); } }
+function MATS_ATP(){ return meshes.e0.material; }
+
+let last=performance.now();
 function tick(now){
+  const dt=Math.min(50,now-last); last=now;
   anims=anims.filter(a=>{
     let t=(now-a.t0-a.delay)/a.dur; if(t<0) return true; if(t>1) t=1; const e=ease(t);
-    if(a.mid){ a.m.position.copy(e<0.5?arcLerp(a.start,a.mid,e*2,0.9):arcLerp(a.mid,a.end,(e-0.5)*2,0.9)); }
-    else a.m.position.copy(arcLerp(a.start,a.end,e,0.9));
-    if(a.appearing){ const s=Math.min(1,t*3); a.m.scale.set(s,0.78*s,s); }
+    if(a.mid) a.m.position.copy(e<.5?arc(a.start,a.mid,e*2,a.h*.6):arc(a.mid,a.end,(e-.5)*2,a.h*.6)); else a.m.position.copy(arc(a.start,a.end,e,a.h));
+    if(a.appearing) a.m.scale.setScalar(Math.max(.01,easeOutBack(Math.min(1,t*2.2))));
+    if(t>=1){ a.m.scale.setScalar(1); }
+    a.hist.push(a.m.position.clone()); if(a.hist.length>18) a.hist.shift();
     return t<1;
   });
-  // құмалақтардың ізі
+  // із
   let gi=0;
-  if(!reduce) anims.forEach(a=>{ if(now<a.t0+a.delay) return; a.hist.push(a.m.position.clone()); if(a.hist.length>16) a.hist.shift();
-    [3,6,9,12].forEach((j,q)=>{ const h=a.hist[a.hist.length-1-j]; if(!h||gi>=ghosts.length) return; const g=ghosts[gi++]; g.visible=true; g.position.copy(h); g.material.color.copy(a.col); g.material.opacity=0.38*(1-q/4); const sc=1-q*0.18; g.scale.set(sc,sc,sc); }); });
+  if(!reduce) anims.forEach(a=>{ if(now<a.t0+a.delay) return; [3,6,9,12,15].forEach((j,q)=>{ const h=a.hist[a.hist.length-1-j]; if(!h||gi>=ghosts.length) return; const g=ghosts[gi++]; g.visible=true; g.position.copy(h); g.material.color.copy(a.col); g.material.opacity=.42*(1-q/5); g.scale.setScalar(1-q*.15); }); });
   for(;gi<ghosts.length;gi++) ghosts[gi].visible=false;
-  // «+1 НАД·Н₂» белгілері
-  pops=pops.filter(P=>{ const t=(now-P.t0)/1900; if(t<0){ P.el.style.opacity=0; return true; } if(t>1){ P.el.remove(); return false; }
-    const v=P.pos.clone(); v.y+=0.3+t*1.1; v.project(camera); const w=stage.clientWidth,h=stage.clientHeight;
-    P.el.style.left=((v.x+1)/2*w)+'px'; P.el.style.top=((1-v.y)/2*h)+'px'; P.el.style.opacity=t<0.12?t/0.12:(t>0.7?(1-t)/0.3:1); return true; });
-  // камераның жұмсақ ұшуы және инерция
-  if(camTo){
-    const k=reduce?1:0.06;
-    target.lerp(camTo.t,k); rad+=(camTo.r-rad)*k; pol+=(camTo.p-pol)*k;
-    let da=camTo.a-az; da=Math.atan2(Math.sin(da),Math.cos(da)); az+=da*k;
-    if(target.distanceTo(camTo.t)<0.01&&Math.abs(camTo.r-rad)<0.02&&Math.abs(da)<0.002) camTo=null;
-    placeCam();
-  } else if(!ptrs.size&&(Math.abs(vaz)>1e-4||Math.abs(vpol)>1e-4)&&!reduce){ az+=vaz; pol+=vpol; vaz*=0.92; vpol*=0.92; placeCam(); }
-  const pulse=0.5+0.5*Math.sin(now/300);
-  rims.forEach((r,i)=>{ const on=i===current._pit; r.material.emissive.setHex(on?0x5B6CFF:0x000000); r.material.emissiveIntensity=on?(reduce?0.7:0.35+0.55*pulse):0; r.position.y=TOP+0.04+(on&&!reduce?0.04*pulse:0); });
-  if(halo){ if(current._pit>=0){ const p=PIT_POS[current._pit]; halo.position.x+= (p.x-halo.position.x)*0.2; halo.position.z+=(p.z-halo.position.z)*0.2; halo.material.opacity+=(0.10+0.05*pulse-halo.material.opacity)*0.15; } else halo.material.opacity*=0.85; }
+  // камера ұшуы
+  if(fly){ let t=(now-fly.s)/fly.dur; if(t>=1){ t=1; } const e=ease(t);
+    const p=fly.p0.clone().lerp(fly.p1,e); p.y+=Math.sin(Math.PI*e)*Math.min(4,fly.p0.distanceTo(fly.p1)*.15);
+    camera.position.copy(p); controls.target.copy(fly.t0.clone().lerp(fly.t1,e)); if(t>=1) fly=null; }
+  if(!started&&!reduce){ const a=now*0.00006; camera.position.set(-1.5+Math.sin(a)*25,15,1.2+Math.cos(a)*25); controls.target.set(-1.5,0,1.2); }
+  controls.update();
+  // бекеттер
+  const pulse=.5+.5*Math.sin(now/320), act=current._pit;
+  stations.forEach((S,i)=>{ const on=i===act; S.ring.material.emissiveIntensity+=((on?.55+.45*pulse:0)-S.ring.material.emissiveIntensity)*.15;
+    S.beam.material.opacity+=((on?.12+.06*pulse:0)-S.beam.material.opacity)*.12; const y=on&&!reduce?.07*pulse:0; S.g.position.y+=(y-S.g.position.y)*.2; });
+  // ағын
+  if(!reduce) flow.forEach(f=>{ const a=((f.o+now*0.00004)%1)*Math.PI*2; f.m.position.set(RING_C.x+Math.sin(a)*RING_R,.06,RING_C.z-Math.cos(a)*RING_R); });
+  else flow.forEach(f=>{ const a=f.o*Math.PI*2; f.m.position.set(RING_C.x+Math.sin(a)*RING_R,.06,RING_C.z-Math.cos(a)*RING_R); });
+  // толқындар
+  waves=waves.filter(w=>{ const t=(now-w.t0)/1300; if(t>1){ scene.remove(w.m); w.m.geometry.dispose(); return false; } const s=1+t*2.2; w.m.scale.set(s,s,s); w.m.material.opacity=.7*(1-t); return true; });
+  // конфетти
+  confetti=confetti.filter(c=>{ const t=(now-c.t0)/3200; if(t>1){ scene.remove(c.m); return false; } c.v.y-=.0045*dt/16; c.m.position.add(c.v.clone().multiplyScalar(dt/16)); if(c.m.position.y<ST_C.y+.12){ c.m.position.y=ST_C.y+.12; c.v.y*=-.45; c.v.x*=.8; c.v.z*=.8; } return true; });
+  if(!reduce){ dots.rotation.y=Math.sin(now*0.00005)*.02; syn.children[1].rotation.y=now*0.002; }
   renderer.render(scene,camera);
-  const w=stage.clientWidth,h=stage.clientHeight;
-  labelEls.forEach(L=>{ const v=L.pos.clone().project(camera); L.el.style.left=((v.x+1)/2*w)+'px'; L.el.style.top=((1-v.y)/2*h)+'px'; L.el.style.visibility=(v.z<1)?'visible':'hidden'; });
+  // белгілерді экранға проекциялау
+  const w=host.clientWidth,h=host.clientHeight, r=host.getBoundingClientRect();
+  labelEls.forEach(L=>{ const v=L.pos.clone().project(camera); const sy=(1-v.y)/2*h+r.top; const vis=v.z<1&&v.x>-1.2&&v.x<1.2&&v.y>-1.2&&v.y<1.2&&(narrow()||sy>78);
+    L.el.style.visibility=vis?'visible':'hidden'; if(vis) L.el.style.transform='translate('+((v.x+1)/2*w+r.left)+'px,'+((1-v.y)/2*h+r.top)+'px) translate(-50%,-50%)'+(L.el.classList.contains('on')?' scale(1.04)':''); });
+  pops=pops.filter(P=>{ const t=(now-P.t0)/2000; if(t<0) return true; if(t>1){ P.el.remove(); return false; }
+    const v=P.pos.clone(); v.y+=.4+t*1.3; v.project(camera);
+    P.el.style.transform='translate('+((v.x+1)/2*w+r.left)+'px,'+((1-v.y)/2*h+r.top)+'px) translate(-50%,-100%) scale('+(t<.15?.6+t/.15*.4:1)+')';
+    P.el.style.opacity=t<.12?t/.12:(t>.72?(1-t)/.28:1); return true; });
   requestAnimationFrame(tick);
 }
+if(three){ document.querySelectorAll('#labels .lb').forEach(el=>{ el.style.left='0'; el.style.top='0'; }); }
 
-// ---------- Кезең жолағы (қадамға бірден өту) ----------
-const dotBtns=[];
-(function buildDots(){
-  const ph=[...document.querySelectorAll('.phase')];
-  for(let n=0;n<=TOTAL;n++){
-    const which=n<K0?0:(n<=KEND?1:2);
-    const b=document.createElement('button'); b.type='button';
-    b.title=(n===0?'Бастау':'Қадам '+n)+': '+stepInfo(n).t; b.setAttribute('aria-label',b.title);
-    b.addEventListener('click',()=>{ stopPlay(); go(n); });
-    ph[which].querySelector('.dots').appendChild(b); dotBtns.push(b);
-  }
-  document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{ stopPlay(); go(+b.dataset.jump); }));
-})();
-function stepInfo(n){ const o=n-K0, k=o<=0?0:((o-1)%8)+1; return o<0?PREP[n]:(n>KEND?ESTEPS[n-KEND-1]:STEPS[k]); }
+/* =========================================================
+   5. ИНТЕРФЕЙС
+   ========================================================= */
+// уақыт сызығы
+const tl=$('tl'), nodes=[];
+for(let n=0;n<=TOTAL;n++){ const d=document.createElement('div'); d.className='nd'+((n===0||n===K0||n===KEND+1||n===TOTAL)?' big':''); d.style.left='calc(8px + (100% - 16px) * '+(n/TOTAL)+')'; d.style.setProperty('--nc',PH_COL[phaseOf(n)]); tl.appendChild(d); nodes.push(d); }
+const mstep=$('mstep'); const mdots=[]; for(let n=0;n<=TOTAL;n++){ const i=document.createElement('i'); i.style.setProperty('--nc',PH_COL[phaseOf(n)]); mstep.appendChild(i); mdots.push(i); }
+const nAt=x=>{ const r=tl.getBoundingClientRect(); return Math.round(Math.max(0,Math.min(1,(x-r.left-8)/(r.width-16)))*TOTAL); };
+let scrub=false;
+tl.addEventListener('pointerdown',e=>{ scrub=true; tl.setPointerCapture(e.pointerId); stopPlay(); go(nAt(e.clientX)); });
+tl.addEventListener('pointermove',e=>{ const n=nAt(e.clientX), tip=$('tip'); tip.textContent=(n===0?'Бастау':n)+' · '+stepInfo(n).t; tip.style.left='calc(8px + (100% - 16px) * '+(n/TOTAL)+')'; tip.classList.add('show'); if(scrub&&n!==step) go(n); });
+tl.addEventListener('pointerup',()=>scrub=false); tl.addEventListener('pointerleave',()=>$('tip').classList.remove('show'));
+tl.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.stopPropagation(); e.preventDefault(); go(step+(e.key==='ArrowRight'?1:-1)); } });
 
-function bump(id,val){ const el=$(id); if(el.textContent!==String(val)){ el.textContent=val; el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),280); } }
+// АТФ шеңбері
+const SEGS=[];
+(function(){ const svg=$('atpRing'),N=38,R=52,r=40,cx=60,cy=60; let h='';
+  for(let i=0;i<N;i++){ const a0=i/N*Math.PI*2-Math.PI/2+.025, a1=(i+1)/N*Math.PI*2-Math.PI/2-.025, P=(rr,a)=>(cx+rr*Math.cos(a)).toFixed(2)+' '+(cy+rr*Math.sin(a)).toFixed(2);
+    h+='<path class="seg2" d="M'+P(R,a0)+' A'+R+' '+R+' 0 0 1 '+P(R,a1)+' L'+P(r,a1)+' A'+r+' '+r+' 0 0 0 '+P(r,a0)+'Z" fill="#ECE7E1"/>'; }
+  h+='<text x="60" y="66" text-anchor="middle" class="big" id="atpNum">0</text><text x="60" y="81" text-anchor="middle" class="sm">АТФ</text>';
+  svg.innerHTML=h; svg.querySelectorAll('.seg2').forEach(p=>SEGS.push(p)); })();
+// шағын сақина картасы
+(function(){ let h='<circle cx="32" cy="32" r="22" fill="none" stroke="#EFE7DF" stroke-width="3"/>';
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4; h+='<circle class="rm" cx="'+(32+Math.sin(a)*22).toFixed(1)+'" cy="'+(32-Math.cos(a)*22).toFixed(1)+'" r="5" fill="'+ST_COL[i]+'" opacity=".35"/>'; }
+  h+='<text x="32" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#14213A" font-family="Montserrat,Inter,sans-serif" id="rmT"></text>'; $('ringmap').innerHTML=h; })();
 
-
-// ---------- v2: көрнекі элементтер ----------
-function popUp(pos,list){ if(!three||!pos) return; list.forEach((it,i)=>{ const d=document.createElement('div'); d.className='pop '+it[1]; d.textContent=it[0]; d.style.opacity=0; labelsEl.appendChild(d); pops.push({el:d,pos:pos.clone().add(new THREE.Vector3((i-(list.length-1)/2)*0.9,0,0)),t0:performance.now()+350+i*220}); }); }
-function popsFor(n,prevN){
-  if(n!==prevN+1) return;
-  if(n===1) return popUp(POP.glu,[['+2 АТФ (таза)','atp'],['+2 НАД·Н₂','nadh']]);
-  if(n===2) return popUp(POP.tray,[['+2 CO₂','co2'],['+2 НАД·Н₂','nadh']]);
-  const a=STATES[prevN]._counts, b=STATES[n]._counts;
-  if(n>=K0&&n<=KEND){
-    const pit=STATES[n]._pit, k=((n-K0-1)%8)+1, L=[];
-    if(n>K0&&k===1) L.push(['+ацетил-КоА (2C)','c']);
-    if(b.co2>a.co2) L.push(['+1 CO₂','co2']);
-    if(b.nadh>a.nadh) L.push(['+1 НАД·Н₂','nadh']);
-    if(b.fadh>a.fadh) L.push(['+1 ФАД·Н₂','fadh']);
-    if(b.atp>a.atp) L.push(['+1 АТФ','atp']);
-    if(L.length&&pit>=0) popUp(PIT_POS[pit].clone().setY(0.5),L);
-    return;
-  }
-  if(b.all>a.all) popUp(n===TOTAL?POP.store:POP.etc,[['+'+(b.all-a.all)+' АТФ','atp']]);
-}
 const MOLN=['Қымыздықсірке қышқылы','Лимон қышқылы','Лимон қышқылы (қайта құрылды)','6 көміртекті молекула','5 көміртекті молекула','4 көміртекті молекула','4 көміртекті молекула','4 көміртекті молекула','Қымыздықсірке қышқылы'];
 function molecule(n){
   const box=$('mol'); if(n>KEND){ box.hidden=true; return; } box.hidden=false;
-  let groups=[], name='', news=0, outs=0;
-  if(n===0){ groups=[6]; name='Глюкоза C₆H₁₂O₆'; }
-  else if(n===1){ groups=[3,3]; name='2 × пирожүзім қышқылы'; }
-  else if(n===2){ groups=[2,2]; name='2 × ацетил-КоА'; outs=2; }
-  else {
-    const o=n-K0, k=o<=0?0:((o-1)%8)+1;
-    const cnt=Object.keys(STATES[n]).filter(id=>id[0]!=='_'&&typeOf(id)==='carbon'&&STATES[n][id].where==='pit').length;
-    groups=[cnt]; name=MOLN[k]+' · '+cnt+'C'; if(k===1) news=2; if(k===4||k===5) outs=1;
-  }
-  $('molT').textContent=name;
-  let html='';
-  groups.forEach((g,gi)=>{ html+='<span class="mg">'; for(let i=0;i<g;i++){ const isNew=news&&i>=g-news; html+='<span class="ca'+(isNew?' new':'')+'" style="animation-delay:'+(i*40)+'ms"></span>'; } if(outs&&(groups.length===1||gi<outs)) html+='<span class="ca out"></span>'; html+='</span>'; });
-  $('molD').innerHTML=html;
+  let groups=[],name='',news=0,outs=0,kick='Молекула';
+  if(n===0){ groups=[6]; name='Глюкоза C₆H₁₂O₆'; kick='Цитоплазма'; }
+  else if(n===1){ groups=[3,3]; name='2 × пирожүзім қышқылы'; kick='Гликолиз'; }
+  else if(n===2){ groups=[2,2]; name='2 × ацетил-КоА'; outs=2; kick='Митохондрияға өту'; }
+  else { const o=n-K0,k=o<=0?0:((o-1)%8)+1; const cnt=Object.keys(STATES[n]).filter(id=>id[0]!=='_'&&typeOf(id)==='carbon'&&STATES[n][id].where==='pit').length;
+    groups=[cnt]; name=MOLN[k]; kick=(o<=8?'1':'2')+'-айналым · '+(STATES[n]._pit+1)+'-бекет'; if(k===1) news=2; if(k===4||k===5) outs=1; }
+  $('molK').textContent=kick; $('molT').textContent=name;
+  let h=''; groups.forEach((g,gi)=>{ h+='<span class="ag">'; for(let i=0;i<g;i++) h+='<span class="at'+(news&&i>=g-news?' new':'')+'" style="animation-delay:'+(i*45)+'ms"></span>'; if(outs&&(groups.length===1||gi<outs)) h+='<span class="at out"></span>'; h+='</span>'; });
+  $('molD').innerHTML=h;
+  const pit=n>=K0?STATES[n]._pit:-1; document.querySelectorAll('#ringmap .rm').forEach((c,i)=>{ c.setAttribute('opacity',i===pit?'1':'.3'); c.setAttribute('r',i===pit?'7':'5'); });
+  $('rmT').textContent=n<K0?'—':(groups[0]+'C');
 }
-const ATP_SEG=[];
-(function(){ const svg=$('atpRing'), N=38, R=50, r=38, cx=60, cy=60; let h='';
-  for(let i=0;i<N;i++){ const a0=(i/N)*Math.PI*2-Math.PI/2+0.02, a1=((i+1)/N)*Math.PI*2-Math.PI/2-0.02;
-    const P=(rr,a)=>(cx+rr*Math.cos(a)).toFixed(2)+' '+(cy+rr*Math.sin(a)).toFixed(2);
-    h+='<path class="seg" d="M'+P(R,a0)+' A'+R+' '+R+' 0 0 1 '+P(R,a1)+' L'+P(r,a1)+' A'+r+' '+r+' 0 0 0 '+P(r,a0)+'Z" fill="#E6EAF6"/>'; }
-  h+='<text x="60" y="64" text-anchor="middle" class="big" id="atpNum">0</text><text x="60" y="80" text-anchor="middle" class="small">/ 38 АТФ</text>';
-  svg.innerHTML=h; svg.querySelectorAll('.seg').forEach(p=>ATP_SEG.push(p)); })();
-function atpChart(s){
-  const filled=new Set(Object.keys(s).filter(id=>id[0]!=='_'&&s[id].where==='store').map(id=>s[id].slot));
-  const col=i=>i<2?'#F59E7A':(i<4?'#5B6CFF':'#22B8CF');
-  ATP_SEG.forEach((p,i)=>p.setAttribute('fill',filled.has(i)?col(i):'#E6EAF6'));
-  const g=[0,1].filter(i=>filled.has(i)).length, k=[2,3].filter(i=>filled.has(i)).length; let e=0; for(let i=4;i<38;i++) if(filled.has(i)) e++;
-  $('atpNum').textContent=filled.size; $('aG').textContent=g+' / 2'; $('aK').textContent=k+' / 2'; $('aE').textContent=e+' / 34';
-  $('tG').style.width=(g/2*100)+'%'; $('tK').style.width=(k/2*100)+'%'; $('tE').style.width=(e/34*100)+'%';
+function tweenNum(el,to){ const from=+el.textContent||0; if(from===to) return; el.classList.add('bump'); setTimeout(()=>el.classList.remove('bump'),350);
+  if(reduce){ el.textContent=to; return; } const s=performance.now(), d=600; (function f(now){ const t=Math.min(1,(now-s)/d); el.textContent=Math.round(from+(to-from)*ease(t)); if(t<1) requestAnimationFrame(f); })(s); }
+function atpChart(s){ const filled=new Set(Object.keys(s).filter(id=>id[0]!=='_'&&s[id].where==='store').map(id=>s[id].slot));
+  SEGS.forEach((p,i)=>p.setAttribute('fill',filled.has(i)?(i<2?PH_COL[0]:(i<4?PH_COL[1]:PH_COL[2])):'#ECE7E1'));
+  const g=[0,1].filter(i=>filled.has(i)).length,k=[2,3].filter(i=>filled.has(i)).length; let e=0; for(let i=4;i<38;i++) if(filled.has(i)) e++;
+  tweenNum($('atpNum'),filled.size); $('nAllTxt').textContent=filled.size+' / 38'; $('aG').textContent=g+'/2'; $('aK').textContent=k+'/2'; $('aE').textContent=e+'/34';
+  $('tG').style.width=g/2*100+'%'; $('tK').style.width=k/2*100+'%'; $('tE').style.width=e/34*100+'%'; }
+function popsFor(n,p){
+  if(!three||n!==p+1) return;
+  if(n===1) return popUp(GLY.glu.clone().setY(.6),[['+2 АТФ (таза)','atp'],['+2 НАД·Н₂','nadh']]);
+  if(n===2) return popUp(GATE.clone().setY(.6),[['+2 CO₂','co2'],['+2 НАД·Н₂','nadh']]);
+  const a=STATES[p]._counts,b=STATES[n]._counts;
+  if(n>=K0&&n<=KEND){ const pit=STATES[n]._pit,k=((n-K0-1)%8)+1,L=[];
+    if(n>K0&&k===1) L.push(['+ацетил-КоА (2C)','c']); if(b.co2>a.co2) L.push(['+1 CO₂','co2']); if(b.nadh>a.nadh) L.push(['+1 НАД·Н₂','nadh']); if(b.fadh>a.fadh) L.push(['+1 ФАД·Н₂','fadh']); if(b.atp>a.atp) L.push(['+1 АТФ','atp']);
+    if(L.length&&pit>=0) popUp(ST_POS[pit].clone().setY(.6),L); return; }
+  if(b.all>a.all) popUp(n===TOTAL?V(ST_C.x,0,ST_C.z):V(ETC_X(12.3),1.2,ETC_Z),[['+'+(b.all-a.all)+' АТФ','atp']]);
 }
-function flowNow(n){ return n===0?0:(n===1?1:(n===2?2:(n<=KEND?3:(n<TOTAL?4:5)))); }
-function visuals(n,prevN,animate){
-  const f=flowNow(n);
-  document.querySelectorAll('.fn').forEach((b,i)=>{ b.classList.toggle('now',i===f); b.classList.toggle('done',i<f); if(i===f&&animate&&b.scrollIntoView&&window.innerWidth<980) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); });
-  molecule(n); atpChart(STATES[n]);
-  const cap=$('cap'); $('capN').textContent=n===0?'▶':n; $('capT').textContent=stepInfo(n).t;
-  cap.style.setProperty('--pcol',n<K0?'var(--ph-prep)':(n>KEND?'var(--ph-etc)':'var(--ph-krebs)'));
-  cap.style.animation='none'; void cap.offsetWidth; cap.style.animation='';
-  if(animate) popsFor(n,prevN);
-}
+let toastT=0; function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1800); }
+function splash(ph){ if(reduce) return; const s=$('splash'); s.style.setProperty('--pc',PH_COL[ph]); $('splK').textContent=(ph+1)+'-кезең'; $('splT').textContent=PH_NAME[ph]; s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); }
+
 function render(n,animate){
   const prevStep=step, prev=current; step=n; current=STATES[n];
   applyState(current,animate,prev);
-  if(three) flyTo(n);
-  const o=n-K0, k=o<=0?0:((o-1)%8)+1, r=o<=8?1:2, ePh=n>KEND, e=n-KEND-1;
-  const S=stepInfo(n);
-  $('stepNo').textContent=n===0?'Бастау':'Қадам '+n+' / '+TOTAL;
-  $('round').textContent=o<0?'Кребске дайындық':(ePh?'Электрондық-тасымалдау тізбегі':r+'-айналым');
-  $('round').style.setProperty('--pcol',o<0?'var(--ph-prep)':(ePh?'var(--ph-etc)':'var(--ph-krebs)'));
-  $('bar').style.width=(n/TOTAL*100)+'%';
-  $('title').textContent=S.t; $('what').textContent=S.w; $('q').textContent=S.q;
-  $('ans').textContent=S.a; $('ans').classList.remove('show'); $('reveal').textContent='Жауабын көрсету';
-  const sum=$('sum');
-  if(n===K0-1){ sum.textContent='Дайындықтың олжасы: 2 CO₂ және 2 НАД·Н₂ (олар табақшалардың астындағы науада). Енді 2 ацетил-КоА (2+2 атом көміртек) Кребс цикліне кіруге дайын.'; sum.classList.add('show'); }
-  else if(o===8){ sum.textContent='1-айналымның олжасы: 2 CO₂, 4 жұп сутек (3 НАД·Н+Н⁺ және 1 ФАД·Н₂), 1 АТФ. Оқулықтағыдай: «1 молекула АТФ, төрт жұп сутек атомы және екі молекула CO₂». Екінші ацетил-КоА үшін «Келесі қадам» басыңыз.'; sum.classList.add('show'); }
-  else if(n===KEND){ sum.textContent='Кребс циклінің нәтижесі (2 айналым): 4 CO₂, 6 НАД·Н₂, 2 ФАД·Н₂, 2 АТФ. Қымыздықсірке қышқылы (4C) қайта қалпына келді. Дайындықтағы 2 CO₂-мен бірге барлығы 6 CO₂ — глюкозаның 6 атом көміртегі: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. Енді НАД·Н₂ мен ФАД·Н₂ қайда барады? «Келесі қадам» басыңыз.'; sum.classList.add('show'); }
-  else if(n===TOTAL){ sum.textContent='🎉 АТФ есебі: гликолиз 2 + Кребс циклі 2 + электрондық-тасымалдау тізбегі 34 (6 + 6 + 18 + 4) = 38 АТФ. C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ.'; sum.classList.add('show'); }
-  else sum.classList.remove('show');
+  const o=n-K0, r=o<=8?1:2, ePh=n>KEND, ph=phaseOf(n), S=stepInfo(n), col=PH_COL[ph];
+  document.documentElement.style.setProperty('--pc',col);
+  // мәтін картасы (бағытқа қарай сырғиды)
+  const body=$('storyBody'); body.classList.remove('anim','back'); void body.offsetWidth; body.classList.add('anim'); if(n<prevStep) body.classList.add('back');
+  $('stepNo').innerHTML=String(n).padStart(2,'0')+'<small>/'+TOTAL+'</small>';
+  $('round').textContent=o<0?'Кребске дайындық':(ePh?'Тасымалдау тізбегі':r+'-айналым');
+  $('title').textContent=S.t; $('what').textContent=S.w; $('q').textContent=S.q; $('ans').textContent=S.a;
+  $('flip').classList.remove('open'); $('flip').querySelector('.backf').setAttribute('aria-hidden','true');
+  const sum=$('sum'); let st='';
+  if(n===K0-1) st='Дайындықтың олжасы: 2 CO₂ және 2 НАД·Н₂ (олар мембрана қақпасында). Енді 2 ацетил-КоА (2+2 атом көміртек) Кребс цикліне кіруге дайын.';
+  else if(o===8) st='1-айналымның олжасы: 2 CO₂, 4 жұп сутек (3 НАД·Н+Н⁺ және 1 ФАД·Н₂), 1 АТФ. Оқулықтағыдай: «1 молекула АТФ, төрт жұп сутек атомы және екі молекула CO₂». Екінші ацетил-КоА үшін «Келесі қадам» басыңыз.';
+  else if(n===KEND) st='Кребс циклінің нәтижесі (2 айналым): 4 CO₂, 6 НАД·Н₂, 2 ФАД·Н₂, 2 АТФ. Қымыздықсірке қышқылы (4C) қайта қалпына келді. Дайындықтағы 2 CO₂-мен бірге барлығы 6 CO₂ — глюкозаның 6 атом көміртегі: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. Енді НАД·Н₂ мен ФАД·Н₂ қайда барады? «Келесі қадам» басыңыз.';
+  else if(n===TOTAL) st='АТФ есебі: гликолиз 2 + Кребс циклі 2 + электрондық-тасымалдау тізбегі 34 (6 + 6 + 18 + 4) = 38 АТФ. C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ.';
+  sum.innerHTML=st?'<b>Қорытынды</b>'+st:''; sum.classList.toggle('show',!!st);
+  molecule(n);
+  // санауыштар
   const c=current._counts, kc=n>=KEND?STATES[KEND]._counts:c;
-  bump('nCO2',kc.co2); bump('nNADH',kc.nadh); bump('nFADH',kc.fadh); bump('nATP',kc.atp); bump('nAll',c.all);
-  if(pitLabels){
-    pitLabels.forEach((el,i)=>{
-      const cnt=Object.keys(current).filter(id=>id[0]!=='_'&&typeOf(id)==='carbon'&&current[id].where==='pit'&&current[id].pit===i).length;
-      el.querySelector('.cc').textContent=cnt?cnt+' атом көміртек':'';
-      el.classList.toggle('on',i===current._pit);
-    });
+  tweenNum($('nCO2'),kc.co2); tweenNum($('nNADH'),kc.nadh); tweenNum($('nFADH'),kc.fadh); tweenNum($('nATP'),kc.atp); $('nAll').textContent=c.all; $('mCO2').textContent=kc.co2; $('mNADH').textContent=kc.nadh; $('mFADH').textContent=kc.fadh; $('mATP').textContent=kc.atp; $('mAll').textContent=c.all;
+  atpChart(current);
+  // бұрын → кейін
+  const setV=(id,txt,done)=>{ const li=$(id); li.querySelector('.v').textContent=txt; li.classList.toggle('done',!!done); };
+  const acIn=o<1?0:(o<9?1:2); setV('baAc',acIn+' / 2',acIn===2); setV('baOa','бар',n>=K0);
+  const fin=n>=KEND; $('baAfter').hidden=!fin; $('baWait').hidden=fin;
+  setV('baCO2',String(kc.co2),fin); setV('baNADH',String(kc.nadh),fin); setV('baFADH',String(kc.fadh),fin); setV('baATP',String(kc.atp),fin); setV('baBack','✓',fin);
+  $('baPrep').textContent=n<1?'Гликолиз бен дайындық әлі жүрген жоқ.':(n<K0-1?'Гликолизде (циклге дейін): таза 2 АТФ, 2 НАД·Н₂.':'Циклге дейін: гликолизде — таза 2 АТФ, 2 НАД·Н₂; дайындықта — 2 CO₂, 2 НАД·Н₂. Олар бөлек тұр.');
+  // 3D белгілер
+  if(three){
+    stLabels.forEach((el,i)=>{ const cnt=Object.keys(current).filter(id=>id[0]!=='_'&&typeOf(id)==='carbon'&&current[id].where==='pit'&&current[id].pit===i).length;
+      el.querySelector('small').textContent=cnt?cnt+' атом көміртек':''; el.classList.toggle('on',i===current._pit); });
+    const L=window.__L;
+    L.glu.innerHTML='Глюкоза<small>'+(n===0?'6 атом көміртек':'')+'</small>';
+    const nm=n<2?'Пирожүзім қышқылы':'Ацетил-КоА', cnt=w=>Object.keys(current).filter(id=>current[id]&&current[id].where===w).length;
+    const cA=cnt('pa'),cB=cnt('pb');
+    L.pa.innerHTML=n>=1?nm+' 1<small>'+(cA?cA+' атом көміртек':(n>K0?'циклге кірді':''))+'</small>':'';
+    L.pb.innerHTML=n>=1?nm+' 2<small>'+(cB?cB+' атом көміртек':(o>8?'циклге кірді':''))+'</small>':'';
+    L.gtray.innerHTML=n>=1?'Гликолизден<small>'+(n>KEND?'НАД·Н₂ тізбекке өтті':'2 НАД·Н₂')+'</small>':'';
+    L.prep.innerHTML=n>=K0-1?'Мембрана қақпасы<small>'+(n>KEND+1?'2 CO₂ (НАД·Н₂ тізбекке өтті)':'2 CO₂ + 2 НАД·Н₂')+'</small>':'Мембрана қақпасы';
+    L.store.innerHTML='АТФ батареясы<small>'+(c.all?c.all+' АТФ':'бос')+'</small>';
+    let base=0; GROUPS.forEach((g,gi)=>{ let ok=true; for(let j=0;j<g;j++){ if(!Object.keys(current).some(id=>current[id]&&current[id].where==='store'&&current[id].slot===base+j)){ ok=false; break; } } L.grp[gi].textContent=ok?g:''; base+=g; });
+    if(animate&&current._pit>=0&&current._pit!==prev._pit) wave(ST_POS[current._pit],new THREE.Color(ST_COL[current._pit]));
+    flyTo(n,!animate&&!started);
+    if(animate) popsFor(n,prevStep);
   }
-  document.querySelectorAll('#pitList li').forEach((li,i)=>li.classList.toggle('on',i===current._pit));
+  // басқару
   $('back').disabled=n===0; $('next').disabled=n===TOTAL;
-  {
-    const setV=(id,txt,done)=>{ const li=$(id); li.querySelector('.v').textContent=txt; li.classList.toggle('done',!!done); };
-    const acIn=o<1?0:(o<9?1:2);
-    setV('baAc',acIn+' / 2',acIn===2);
-    setV('baOa','бар',n>=K0);
-    const fin=n>=KEND;
-    $('baAfter').hidden=!fin; $('baWait').hidden=fin;
-    setV('baCO2',String(kc.co2),fin); setV('baNADH',String(kc.nadh),fin);
-    setV('baFADH',String(kc.fadh),fin); setV('baATP',String(kc.atp),fin);
-    setV('baBack','✓',fin);
-    $('baPrep').textContent=n<1?'Гликолиз бен дайындық әлі жүрген жоқ.':(n<K0-1?'Гликолизде (циклге дейін): таза 2 АТФ, 2 НАД·Н₂.':'Циклге дейін: гликолизде — таза 2 АТФ, 2 НАД·Н₂; дайындықта — 2 CO₂, 2 НАД·Н₂. Олар бөлек науада тұр.');
-  }
-  if(prepLabel) prepLabel.innerHTML=n>=K0-1?'<b>Дайындықтан</b><span class="cc">'+(n>KEND+1?'2 CO₂ (НАД·Н₂ тізбекке өтті)':'2 CO₂ + 2 НАД·Н₂')+'</span>':'';
-  if(gtrayLabel) gtrayLabel.innerHTML=n>=1?'<b>Гликолизден</b><span class="cc">'+(n>KEND?'НАД·Н₂ тізбекке өтті':'2 НАД·Н₂')+'</span>':'';
-  if(storeLabel) storeLabel.innerHTML='<b>АТФ қоймасы</b><span class="cc">'+(c.all?c.all+' АТФ':'бос')+'</span>';
-  if(groupLabels){
-    const filled=g=>{ let base=0; for(let i=0;i<g;i++) base+=GROUPS[i]; for(let j=0;j<GROUPS[g];j++){ if(!Object.keys(current).some(id=>current[id]&&current[id].where==='store'&&current[id].slot===base+j)) return false; } return true; };
-    groupLabels.forEach((el,g)=>{ el.innerHTML=filled(g)?'<b>'+GROUPS[g]+'</b>':''; });
-  }
-  if(dishLabels){
-    dishLabels.glu.innerHTML='<b>Глюкоза</b><span class="cc">'+(n===0?'6 атом көміртек':'')+'</span>';
-    const nm=n<2?'Пирожүзім қышқылы':'Ацетил-КоА';
-    const cA=Object.keys(current).filter(id=>current[id]&&current[id].where==='pa').length, cB=Object.keys(current).filter(id=>current[id]&&current[id].where==='pb').length;
-    dishLabels.pa.innerHTML='<b>'+nm+' 1</b><span class="cc">'+(cA?cA+' атом көміртек':(n>K0?'циклге кірді':''))+'</span>';
-    dishLabels.pb.innerHTML='<b>'+nm+' 2</b><span class="cc">'+(cB?cB+' атом көміртек':(o>8?'циклге кірді':''))+'</span>';
-  }
   $('nextTx').textContent=n===K0-1?'Кребс цикліне өту':(o===8?'2-айналымды бастау':(n===KEND?'Тізбекке өту':(n===TOTAL-1?'38 АТФ-ті санау':(n===TOTAL?'Аяқталды':'Келесі қадам'))));
-  // кезең жолағы
-  dotBtns.forEach((b,i)=>{ b.classList.toggle('done',i<n); b.classList.toggle('now',i===n); });
-  const curPh=n<K0?'prep':(n<=KEND?'krebs':'etc');
-  document.querySelectorAll('.phase').forEach(p=>p.classList.toggle('cur',p.dataset.ph===curPh));
-  visuals(n,prevStep,animate);
+  nodes.forEach((d,i)=>{ d.classList.toggle('done',i<n); d.classList.toggle('now',i===n); }); mdots.forEach((d,i)=>{ d.classList.toggle('done',i<n); d.classList.toggle('now',i===n); });
+  $('tlFill').style.width='calc((100% - 16px) * '+(n/TOTAL)+')'; tl.setAttribute('aria-valuenow',n);
+  const segB=[...document.querySelectorAll('#seg button')]; const rng=[[0,K0-1],[K0,KEND],[KEND+1,TOTAL]];
+  segB.forEach((b,i)=>{ b.classList.toggle('on',i===ph); const [a,z]=rng[i]; b.querySelector('em').style.width=Math.max(0,Math.min(1,(n-a+1)/(z-a+1)))*100+'%'; });
+  if(animate&&phaseOf(prevStep)!==ph&&n>prevStep) splash(ph);
+  if(animate&&n===TOTAL){ burst(); setTimeout(showFinale,1700); }
+  if(animate&&narrow()&&scrollY>40) scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   try{ history.replaceState(null,'','#'+n); }catch(_){}
 }
-function go(n){ n=Math.max(0,Math.min(TOTAL,n)); if(n===step+1) render(n,true); else { anims=[]; pops.forEach(P=>P.el.remove()); pops=[]; render(n,false); } }
+function go(n){ n=Math.max(0,Math.min(TOTAL,n)); if(n===step) return; if(n===step+1) render(n,true); else { anims=[]; pops.forEach(P=>P.el.remove()); pops=[]; render(n,false); if(three) flyTo(n,false); } }
+function showFinale(){ const f=$('finale'); f.classList.remove('hide'); const el=$('finN'); el.textContent='0'; const s=performance.now(); (function g(now){ const t=Math.min(1,(now-s)/1400); el.textContent=Math.round(38*ease(t)); if(t<1) requestAnimationFrame(g); })(s); }
 
-// ---------- Автоматты ойнату ----------
-let playTimer=null;
-const PLAY_ICON='<path d="M7 5v14l12-7z"/>', PAUSE_ICON='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
-function setPlayUI(on){ $('play').classList.toggle('on',on); $('playIco').innerHTML=on?PAUSE_ICON:PLAY_ICON; $('playTx').textContent=on?'Тоқтату':'Ойнату'; }
-function stopPlay(){ if(playTimer){ clearInterval(playTimer); playTimer=null; } setPlayUI(false); }
-function startPlay(){ if(step>=TOTAL) render(0,false); setPlayUI(true); playTimer=setInterval(()=>{ if(step<TOTAL) render(step+1,true); if(step>=TOTAL) stopPlay(); },4200); }
-$('play').addEventListener('click',()=>{ playTimer?stopPlay():startPlay(); });
-
+// ойнату
+let playT=null;
+const PI='<path d="M7 5v14l12-7z"/>', PA='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+function stopPlay(){ if(playT){ clearInterval(playT); playT=null; } $('play').classList.remove('on'); $('playIco').innerHTML=PI; }
+function startPlay(){ if(step>=TOTAL) go(0); $('play').classList.add('on'); $('playIco').innerHTML=PA; toast('Автоматты ойнату қосулы'); playT=setInterval(()=>{ if(step<TOTAL) render(step+1,true); if(step>=TOTAL) stopPlay(); },4800); }
+$('play').addEventListener('click',()=>playT?stopPlay():startPlay());
 $('next').addEventListener('click',()=>{ stopPlay(); if(step<TOTAL) render(step+1,true); });
-$('back').addEventListener('click',()=>{ stopPlay(); if(step>0){ anims=[]; render(step-1,false); } });
-$('reset').addEventListener('click',()=>{ stopPlay(); anims=[]; render(0,false); });
-$('reveal').addEventListener('click',()=>{ const on=$('ans').classList.toggle('show'); $('reveal').textContent=on?'Жауабын жасыру':'Жауабын көрсету'; });
-$('helpBtn').addEventListener('click',()=>{ const on=$('howto').classList.toggle('show'); $('helpBtn').setAttribute('aria-expanded',on); });
+$('back').addEventListener('click',()=>{ stopPlay(); go(step-1); });
+$('reset').addEventListener('click',()=>{ stopPlay(); go(0); });
+$('reveal').addEventListener('click',()=>{ $('flip').classList.add('open'); $('flip').querySelector('.backf').setAttribute('aria-hidden','false'); $('hideAns').tabIndex=0; $('hideAns').focus({preventScroll:true}); });
+$('hideAns').addEventListener('click',()=>{ $('flip').classList.remove('open'); $('flip').querySelector('.backf').setAttribute('aria-hidden','true'); $('hideAns').tabIndex=-1; });
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{ stopPlay(); go(+b.dataset.jump); }));
+$('camBtn').addEventListener('click',()=>{ autoCam=!autoCam; $('camBtn').classList.toggle('on',autoCam); $('camBtn').setAttribute('aria-pressed',autoCam); toast(autoCam?'Камера қадамға өзі ұшады':'Камера еркін: модельді өзіңіз бұрыңыз'); if(autoCam&&three) flyTo(step,false); });
+$('viewBtn').addEventListener('click',()=>{ if(!three) return; const a=autoCam; autoCam=true; flyTo(step,false); autoCam=a; });
+$('fsBtn').addEventListener('click',()=>{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); });
+function openIntro(){ $('intro').classList.remove('hide'); }
+$('helpBtn').addEventListener('click',openIntro);
+function begin(){ $('intro').classList.add('hide'); if(!started){ started=true; if(three) flyTo(step,false); } }
+$('startBtn').addEventListener('click',begin);
+$('finClose').addEventListener('click',()=>$('finale').classList.add('hide'));
+$('finAgain').addEventListener('click',()=>{ $('finale').classList.add('hide'); go(0); });
 document.addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('input,textarea')) return;
-  if(e.key==='ArrowRight') $('next').click();
-  else if(e.key==='ArrowLeft') $('back').click();
-  else if(e.key===' '&&!(e.target.tagName==='BUTTON')){ e.preventDefault(); $('play').click(); }
+  const intro=!$('intro').classList.contains('hide');
+  if(intro&&(e.key==='Enter'||e.key===' '||e.key==='ArrowRight')){ e.preventDefault(); begin(); return; }
+  if(e.key==='Escape'){ $('intro').classList.add('hide'); $('finale').classList.add('hide'); if(!started) begin(); }
+  else if(e.key==='ArrowRight'){ e.preventDefault(); $('next').click(); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); $('back').click(); }
+  else if(e.key===' '&&e.target.tagName!=='BUTTON'){ e.preventDefault(); $('play').click(); }
+  else if(e.key==='Home'){ $('reset').click(); }
+  else if(e.key==='End'){ stopPlay(); go(TOTAL); }
+  else if(/^[cсCС]$/.test(e.key)) $('camBtn').click();
+  else if(/^[vмVМ]$/.test(e.key)) $('viewBtn').click();
+  else if(/^[fаFА]$/.test(e.key)) $('fsBtn').click();
+  else if(/^[hрHР]$/.test(e.key)) openIntro();
 });
+// телефонда: мәтін картасын солға/оңға сипап қадам ауыстыру
+let sw=null; const storyEl=$('story');
+storyEl.addEventListener('touchstart',e=>{ if(e.touches.length===1) sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:performance.now()}; },{passive:true});
+storyEl.addEventListener('touchend',e=>{ if(!sw) return; const t=e.changedTouches[0], dx=t.clientX-sw.x, dy=t.clientY-sw.y, dt=performance.now()-sw.t; sw=null;
+  if(dt<600&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6){ if(e.target.closest('button')) return; if(dx<0) $('next').click(); else $('back').click(); } },{passive:true});
+addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('scrolled',narrow()&&scrollY>30),{passive:true});
 const startAt=parseInt((location.hash||'').slice(1),10);
-render(isNaN(startAt)?0:Math.max(0,Math.min(TOTAL,startAt)),false);
-if(three&&camTo){ target.copy(camTo.t); rad=camTo.r; pol=camTo.p; az=camTo.a; camTo=null; placeCam(); }
-setTimeout(()=>$('hint').classList.add('gone'),7000);
+const s0=isNaN(startAt)?0:Math.max(0,Math.min(TOTAL,startAt));
+step=-1; render(s0,false); step=s0;
+if(!isNaN(startAt)){ $('intro').classList.add('hide'); started=true; if(three) flyTo(s0,true); }
 if(three) requestAnimationFrame(tick);
 })();
 </script>
