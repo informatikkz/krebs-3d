@@ -2,11 +2,18 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Тоғызқұмалақ — Кребс циклінің кілті · 3D модель · 38 АТФ</title>
 <meta name="description" content="Жасушалық тыныс алудың интерактивті 3D саяхаты: глюкоза → гликолиз → ацетил-КоА → Кребс циклі (тұйық шеңбер) → электрондық-тасымалдау тізбегі → 38 АТФ. Биология сабағына арналған.">
 <meta name="theme-color" content="#090E22">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF7A59'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='13' fill='none' stroke='white' stroke-width='5'/%3E%3Cpath d='M16 32c4-7 8 7 12 0s8 7 12 0 6 5 8 0' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Кребс циклі">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -277,6 +284,39 @@ details.ba[open] summary h4::after{content:'－'}
   .splash b{font-size:30px}
   .splash{place-items:start center;padding-top:calc(26dvh - 40px)}
 }
+/* ===== Веб-қосымша: орнату кеңесі және қауіпсіз аймақтар ===== */
+.inst{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);z-index:7;width:min(420px,calc(100% - 20px));display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(28,36,78,.96),rgba(14,19,44,.97));border:1px solid var(--stroke);box-shadow:0 24px 60px -20px rgba(0,0,0,.9);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility .5s}
+.inst.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.inst img{width:44px;height:44px;border-radius:12px;flex:none}
+.inst p{margin:0;font-size:13px;line-height:1.4;color:var(--ink2);flex:1}
+.inst p b{color:var(--ink);display:block;font-size:14px}
+.inst .ok{flex:none;font-weight:800;font-size:13px;padding:9px 14px;border-radius:12px;color:#241600;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.inst .x{flex:none;width:30px;height:30px;border-radius:10px;color:var(--muted);font-size:18px;line-height:1}
+.inst .shr{display:inline-block;vertical-align:-3px;width:16px;height:16px}
+#instBtn[hidden],#fsBtn[hidden]{display:none}
+@media (max-width:520px){#fsBtn{display:none}.top .tbtns{gap:6px}}
+@media (min-width:981px){.inst{bottom:110px}}
+@media (max-width:980px){
+  .top{top:calc(8px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px))}
+  .top.scrolled{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .mhud{top:calc(60px + env(safe-area-inset-top,0px))}
+  .toast{top:calc(60px + env(safe-area-inset-top,0px))}
+}
+/* телефон көлденең ұсталса: сол жақта 3D, оң жақта мәтін */
+@media (max-width:980px) and (orientation:landscape) and (max-height:540px){
+  #scene,#labels{top:0;bottom:0;right:auto;width:58vw;height:100vh;height:100dvh}
+  .wrap-m{margin:0 0 0 58vw;padding:calc(58px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) 86px 10px}
+  .story::before{display:none}
+  .top .brand{display:none}
+  .top{justify-content:flex-end}
+  .top.scrolled{background:none}
+  .mhud{left:29vw;top:calc(10px + env(safe-area-inset-top,0px))}
+  .mstep{left:29vw;top:auto;bottom:74px}
+  .dock{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none;width:calc(42vw - 20px);padding:6px 8px;bottom:8px}
+  .cb{width:40px;height:40px}.next{height:42px;padding:0 12px}
+  .splash{place-items:center start;padding:0 0 0 8vw}
+}
+@media (display-mode:standalone){ body{-webkit-user-select:none;user-select:none} .story,.hud{-webkit-user-select:text;user-select:text} }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -300,6 +340,7 @@ details.ba[open] summary h4::after{content:'－'}
     <button class="ib on" id="camBtn" type="button" title="Кинематикалық камера (C)" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l5-3v10l-5-3z"/><rect x="3" y="6" width="12" height="12" rx="3"/></svg></button>
     <button class="ib" id="viewBtn" type="button" title="Көріністі қалпына келтіру (V)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     <button class="ib" id="helpBtn" type="button" title="Анықтама (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/></svg></button>
+    <button class="ib" id="instBtn" type="button" title="Қосымша ретінде орнату" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></button>
     <button class="ib" id="fsBtn" type="button" title="Толық экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </header>
@@ -1034,6 +1075,30 @@ const s0=isNaN(startAt)?0:Math.max(0,Math.min(TOTAL,startAt));
 step=-1; render(s0,false); step=s0;
 if(!isNaN(startAt)){ $('intro').classList.add('hide'); started=true; if(three) flyTo(s0,true); }
 if(three) requestAnimationFrame(tick);
+})();
+</script>
+<div class="inst" id="inst" role="dialog" aria-label="Қосымша ретінде сақтау">
+  <img src="icons/icon-192.png" alt="">
+  <p id="instTx"><b>Қосымша ретінде сақтаңыз</b>Басты экраннан бір түртіп ашылады, интернетсіз де жұмыс істейді.</p>
+  <button class="ok" id="instOk" type="button">Орнату</button>
+  <button class="x" id="instX" type="button" aria-label="Жабу">×</button>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator && location.protocol!=='file:') addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  var standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var fs=document.getElementById('fsBtn'); if(standalone||!document.documentElement.requestFullscreen) fs.hidden=true;
+  var box=document.getElementById('inst'), ok=document.getElementById('instOk'), btn=document.getElementById('instBtn'), deferred=null;
+  var seen=function(){ try{ return localStorage.getItem('krebsInst')==='1'; }catch(e){ return false; } };
+  var close=function(){ box.classList.remove('show'); try{ localStorage.setItem('krebsInst','1'); }catch(e){} };
+  var show=function(){ if(standalone||seen()) return; setTimeout(function(){ var intro=document.getElementById('intro'); if(intro&&!intro.classList.contains('hide')){ document.getElementById('startBtn').addEventListener('click',function(){ setTimeout(function(){ box.classList.add('show'); },2500); },{once:true}); } else box.classList.add('show'); },1500); };
+  document.getElementById('instX').addEventListener('click',close);
+  addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; btn.hidden=false; if(innerWidth<=980) show(); });
+  function install(){ if(!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred=null; btn.hidden=true; close(); }); }
+  ok.addEventListener('click',install); btn.addEventListener('click',install);
+  addEventListener('appinstalled',function(){ btn.hidden=true; close(); });
+  if(ios&&!standalone){ ok.hidden=true; document.getElementById('instTx').innerHTML='<b>Қосымша ретінде сақтаңыз</b>Safari-де <svg class="shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/></svg> «Бөлісу» → «Басты экранға қосу» басыңыз.'; show(); }
 })();
 </script>
 </body>

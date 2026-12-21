@@ -1,0 +1,20 @@
+{
+  "name": "Тоғызқұмалақ — Кребс циклінің кілті",
+  "short_name": "Кребс циклі",
+  "description": "Кребс циклі мен 38 АТФ-ті тоғызқұмалақ тақтасында көрсететін интерактивті 3D модель.",
+  "lang": "kk",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#090E22",
+  "theme_color": "#090E22",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
